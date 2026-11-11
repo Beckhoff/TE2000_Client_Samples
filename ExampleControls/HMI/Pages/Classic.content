@@ -1,5 +1,5 @@
 <div id="ClassicContent" data-tchmi-type="TcHmi.Controls.System.TcHmiContent" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-min-width="816" data-tchmi-height="1404">
-<div id="ClassicHeadline" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="32" data-tchmi-top="16" data-tchmi-height="32" data-tchmi-right="16" data-tchmi-text="Classic" data-tchmi-word-wrap="True">
+<div id="ClassicHeadline" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="32" data-tchmi-top="16" data-tchmi-height="32" data-tchmi-right="16" data-tchmi-text="Classic Control" data-tchmi-word-wrap="True">
 <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
 [
   "headline-2"

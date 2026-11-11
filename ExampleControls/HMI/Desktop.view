@@ -50,7 +50,7 @@
     "image": "Images/Beckhoff_Logo.svg",
     "altText": "Beckhoff",
     "targetRegion": "%ctrl%Region_Center%/ctrl%",
-    "targetContent": "Pages/ColorChange.content"
+    "targetContent": "Pages/Esm.content"
   },
   {
     "itemType": "Text",
@@ -93,28 +93,28 @@
 <script data-tchmi-target-attribute="data-tchmi-navigation-items" type="application/json">
 [
   {
-    "id": "ColorChange",
-    "name": "ColorChange",
-    "content": "Pages/ColorChange.content",
-    "icon": "%tr%TR_Icon_ColorChange_normal%/tr%",
-    "iconActive": "%tr%TR_Icon_ColorChange_active%/tr%",
-    "iconPressed": "%tr%TR_Icon_ColorChange_pressed%/tr%"
+    "id": "Esm",
+    "name": "ESM Control",
+    "content": "Pages/Esm.content",
+    "icon": "%tr%TR_Icon_Esm_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_Esm_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_Esm_pressed%/tr%"
   },
   {
     "id": "Classic",
-    "name": "Classic",
+    "name": "Classic Control",
     "content": "Pages/Classic.content",
     "icon": "%tr%TR_Icon_Classic_normal%/tr%",
     "iconActive": "%tr%TR_Icon_Classic_active%/tr%",
     "iconPressed": "%tr%TR_Icon_Classic_pressed%/tr%"
   },
   {
-    "id": "ModuleImports",
-    "name": "Module imports",
-    "content": "Pages/ModuleImports.content",
-    "icon": "%tr%TR_Icon_ModuleImports_normal%/tr%",
-    "iconActive": "%tr%TR_Icon_ModuleImports_active%/tr%",
-    "iconPressed": "%tr%TR_Icon_ModuleImports_pressed%/tr%"
+    "id": "ImportVariants",
+    "name": "Import Variants",
+    "content": "Pages/ImportVariants.content",
+    "icon": "%tr%TR_Icon_ImportVariants_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_ImportVariants_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_ImportVariants_pressed%/tr%"
   }
 ]
 </script>
@@ -158,5 +158,5 @@
 <div id="FooterHint" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="416" data-tchmi-top="18" data-tchmi-height="60" data-tchmi-right="32" data-tchmi-text="Switch Value to change the color of ColorChange. The binding calls the setter of its attribute Value, which toggles a CSS class." data-tchmi-word-wrap="True" data-tchmi-text-font-size="14" data-tchmi-text-font-size-unit="px" data-tchmi-text-vertical-alignment="Center">
 </div>
 </div>
-<div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="%ctrl%Container_Bottom::Height%/ctrl%" data-tchmi-right="%ctrl%Accordion_Navigation_Right::Width%/ctrl%" data-tchmi-target-content="Pages/ColorChange.content"></div>
+<div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="%ctrl%Container_Bottom::Height%/ctrl%" data-tchmi-right="%ctrl%Accordion_Navigation_Right::Width%/ctrl%" data-tchmi-target-content="Pages/Esm.content"></div>
 </div>

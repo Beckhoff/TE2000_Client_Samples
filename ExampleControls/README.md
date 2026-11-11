@@ -8,7 +8,7 @@ This sample shows how to create own controls in a package project and how to use
 
 1. Open [ExampleControls.sln](ExampleControls.sln) in Visual Studio or the TwinCAT XAE Shell with TwinCAT HMI Engineering installed.
 2. Restore the NuGet packages, build the solution and start the Live-View of the `HMI` project.
-3. Switch Value at the bottom and watch the color of the controls on the pages `ColorChange` and `Classic`. Open the page `Module imports` to see the imported values.
+3. Switch Value at the bottom and watch the color of the controls on the pages `ESM Control` and `Classic Control`. Open the page `Import Variants` to see the imported values.
 
 ## Overview
 
@@ -29,7 +29,7 @@ The package contains these controls:
 | [ModuleImports](ExampleControls/ModuleImports)           | The different kinds of module imports in TypeScript.                                  |
 | [ModuleImportsJs](ExampleControls/ModuleImportsJs)       | The same imports in plain JavaScript, without TypeScript.                             |
 
-[Desktop.view](HMI/Desktop.view) uses the layout of the TwinCAT HMI BaseTemplate from the `Beckhoff.TwinCAT.HMI.BaseTemplate` package: a header at the top, a navigation on the right, a region for the pages in the center and a container at the bottom. The pages `ColorChange`, `Classic` and `Module imports` explain the controls with code excerpts. The switch at the bottom changes the internal symbol `ColorChangeValue`, which is bound to the attribute `Value` of `ColorChange` and `ColorChangeClassic`.
+[Desktop.view](HMI/Desktop.view) uses the layout of the TwinCAT HMI BaseTemplate from the `Beckhoff.TwinCAT.HMI.BaseTemplate` package: a header at the top, a navigation on the right, a region for the pages in the center and a container at the bottom. The pages `ESM Control`, `Classic Control` and `Import Variants` explain the controls with code excerpts. The switch at the bottom changes the internal symbol `ColorChangeValue`, which is bound to the attribute `Value` of `ColorChange` and `ColorChangeClassic`.
 
 ## A control with an attribute
 
@@ -54,7 +54,7 @@ Before ES modules, controls were written as TypeScript namespaces which use the 
 | Compilation   | [tsconfig.json](ExampleControls/tsconfig.json) of the package, `"module": "es2022"` | Own [tsconfig.json](ExampleControls/ColorChangeClassic/tsconfig.json) in the control folder, `"module": "none"` |
 | Loading       | `Description.json`: type `EsModule`                                                 | `Description.json`: type `JavaScript`                                                                           |
 
-A project can contain several `tsconfig.json` files: TwinCAT HMI Engineering adds each TypeScript file to the nearest `tsconfig.tpl.json` and `tsconfig.json` in its folder or above. The page `Classic` shows `ColorChangeClassic` and compares its code with `ColorChange`.
+A project can contain several `tsconfig.json` files: TwinCAT HMI Engineering adds each TypeScript file to the nearest `tsconfig.tpl.json` and `tsconfig.json` in its folder or above. The page `Classic Control` shows `ColorChangeClassic` and compares its code with `ColorChange`.
 
 ## Module imports
 

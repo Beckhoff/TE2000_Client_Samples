@@ -73,14 +73,14 @@
       "preloadBindings": false
     },
     {
-      "url": "Pages/ColorChange.content",
+      "url": "Pages/Esm.content",
       "preload": false,
       "keepAlive": false,
       "loadSync": false,
       "preloadBindings": false
     },
     {
-      "url": "Pages/ModuleImports.content",
+      "url": "Pages/ImportVariants.content",
       "preload": false,
       "keepAlive": false,
       "loadSync": false,
@@ -175,76 +175,76 @@
       }
     },
     "themedResources": {
-      "TR_Icon_ColorChange_normal": {
+      "TR_Icon_Esm_normal": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Normal Icon of page: ColorChange",
+        "description": "Normal Icon of page: ESM Control",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Hmi/normal.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/normal.svg"
         }
       },
-      "TR_Icon_ColorChange_pressed": {
+      "TR_Icon_Esm_pressed": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Pressed Icon of page: ColorChange",
+        "description": "Pressed Icon of page: ESM Control",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Hmi/pressed.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/pressed.svg"
         }
       },
-      "TR_Icon_ColorChange_active": {
+      "TR_Icon_Esm_active": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Active Icon of page: ColorChange",
+        "description": "Active Icon of page: ESM Control",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_active.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_active.svg"
+          "Base": "Themes/Base/Images/Hmi/active.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/active.svg"
         }
       },
       "TR_Icon_Classic_normal": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Normal Icon of page: Classic",
+        "description": "Normal Icon of page: Classic Control",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Hmi/normal.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/normal.svg"
         }
       },
       "TR_Icon_Classic_pressed": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Pressed Icon of page: Classic",
+        "description": "Pressed Icon of page: Classic Control",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Hmi/pressed.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/pressed.svg"
         }
       },
       "TR_Icon_Classic_active": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Active Icon of page: Classic",
+        "description": "Active Icon of page: Classic Control",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_active.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_active.svg"
+          "Base": "Themes/Base/Images/Hmi/active.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/active.svg"
         }
       },
-      "TR_Icon_ModuleImports_normal": {
+      "TR_Icon_ImportVariants_normal": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Normal Icon of page: Module imports",
+        "description": "Normal Icon of page: Import Variants",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Hmi/normal.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/normal.svg"
         }
       },
-      "TR_Icon_ModuleImports_pressed": {
+      "TR_Icon_ImportVariants_pressed": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Pressed Icon of page: Module imports",
+        "description": "Pressed Icon of page: Import Variants",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Hmi/pressed.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/pressed.svg"
         }
       },
-      "TR_Icon_ModuleImports_active": {
+      "TR_Icon_ImportVariants_active": {
         "type": "tchmi:framework#/definitions/Path",
-        "description": "Active Icon of page: Module imports",
+        "description": "Active Icon of page: Import Variants",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_active.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_active.svg"
+          "Base": "Themes/Base/Images/Hmi/active.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Hmi/active.svg"
         }
       }
     },

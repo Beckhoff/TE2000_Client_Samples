@@ -138,6 +138,7 @@
     <Folder Include="Localization" />
     <Folder Include="Themes" />
     <Folder Include="Themes\Base-Dark\Images\" />
+    <Folder Include="Themes\Base-Dark\Images\Hmi\" />
     <Folder Include="Themes\Base\" />
     <Folder Include="Themes\Base-Dark\" />
     <Folder Include="Server">
@@ -145,6 +146,7 @@
     </Folder>
     <Folder Include="Properties" />
     <Folder Include="Pages" />
+    <Folder Include="Themes\Base\Images\Hmi\" />
     <Folder Include="Themes\Base\Images\Placeholder\" />
     <Folder Include="Themes\Base-Dark\Images\Placeholder\" />
     <Content Include=".eslintrc.json">
@@ -300,6 +302,30 @@
       <SubType>Content</SubType>
       <Visible>true</Visible>
     </Content>
+    <Content Include="Themes\Base\Images\Hmi\normal.svg">
+      <SubType>Content</SubType>
+      <Visible>true</Visible>
+    </Content>
+    <Content Include="Themes\Base\Images\Hmi\active.svg">
+      <SubType>Content</SubType>
+      <Visible>true</Visible>
+    </Content>
+    <Content Include="Themes\Base\Images\Hmi\pressed.svg">
+      <SubType>Content</SubType>
+      <Visible>true</Visible>
+    </Content>
+    <Content Include="Themes\Base-Dark\Images\Hmi\normal.svg">
+      <SubType>Content</SubType>
+      <Visible>true</Visible>
+    </Content>
+    <Content Include="Themes\Base-Dark\Images\Hmi\active.svg">
+      <SubType>Content</SubType>
+      <Visible>true</Visible>
+    </Content>
+    <Content Include="Themes\Base-Dark\Images\Hmi\pressed.svg">
+      <SubType>Content</SubType>
+      <Visible>true</Visible>
+    </Content>
     <Content Include="Localization\de.localization">
       <SubType>Content</SubType>
       <Visible>true</Visible>
@@ -356,13 +382,13 @@
       <SubType>Content</SubType>
       <Visible>true</Visible>
     </Content>
-    <Content Include="Pages\ColorChange.content">
+    <Content Include="Pages\Esm.content">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Pages\Classic.content">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="Pages\ModuleImports.content">
+    <Content Include="Pages\ImportVariants.content">
       <SubType>Content</SubType>
     </Content>
     <Folder Include="Server\ADS\" />
