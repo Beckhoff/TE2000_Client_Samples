@@ -176,48 +176,48 @@
         "type": "tchmi:framework#/definitions/Path",
         "description": "Normal Icon of page: Audit trail",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Database/normal.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Database/normal.svg"
         }
       },
       "TR_Icon_AuditTrail_pressed": {
         "type": "tchmi:framework#/definitions/Path",
         "description": "Pressed Icon of page: Audit trail",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Database/pressed.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Database/pressed.svg"
         }
       },
       "TR_Icon_AuditTrail_active": {
         "type": "tchmi:framework#/definitions/Path",
         "description": "Active Icon of page: Audit trail",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_active.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_active.svg"
+          "Base": "Themes/Base/Images/Database/active.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Database/active.svg"
         }
       },
       "TR_Icon_Reporting_normal": {
         "type": "tchmi:framework#/definitions/Path",
         "description": "Normal Icon of page: Reporting",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Pdf/normal.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Pdf/normal.svg"
         }
       },
       "TR_Icon_Reporting_pressed": {
         "type": "tchmi:framework#/definitions/Path",
         "description": "Pressed Icon of page: Reporting",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_normal.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_normal.svg"
+          "Base": "Themes/Base/Images/Pdf/pressed.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Pdf/pressed.svg"
         }
       },
       "TR_Icon_Reporting_active": {
         "type": "tchmi:framework#/definitions/Path",
         "description": "Active Icon of page: Reporting",
         "values": {
-          "Base": "Themes/Base/Images/Placeholder/placeholder_active.svg",
-          "Base-Dark": "Themes/Base-Dark/Images/Placeholder/placeholder_active.svg"
+          "Base": "Themes/Base/Images/Pdf/active.svg",
+          "Base-Dark": "Themes/Base-Dark/Images/Pdf/active.svg"
         }
       }
     },
