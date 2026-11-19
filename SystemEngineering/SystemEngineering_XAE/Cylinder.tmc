@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<TcModuleClass>
+	<Translations>
+		<Text TxtId="Cylinder">
+			<Text LcId="1031"><![CDATA[Zylinder]]></Text>
+		</Text>
+		<Text TxtId="Cylinder {0} Error Base Pos">
+			<Text LcId="1031"><![CDATA[Zylinder {0} Fehler Grundstellung]]></Text>
+		</Text>
+		<Text TxtId="Cylinder {0} Error Work Pos">
+			<Text LcId="1031"><![CDATA[Zylinder {0} Fehler Arbeitsstellung]]></Text>
+		</Text>
+		<Text TxtId="Cylinder {0} Error Logic">
+			<Text LcId="1031"><![CDATA[Zylinder {0} Fehler Logik]]></Text>
+		</Text>
+	</Translations>
+	<DataTypes>
+		<DataType>
+			<Name GUID="{CEE74DB6-57D5-4561-8CD5-4B9FEA253A93}">Cylinder</Name>
+			<DisplayName TxtId=""><![CDATA[Cylinder]]></DisplayName>
+			<EventId>
+				<Name Id="1">errBasePos</Name>
+				<DisplayName TxtId=""><![CDATA[Cylinder {0} Error Base Pos]]></DisplayName>
+				<Severity>Error</Severity>
+			</EventId>
+			<EventId>
+				<Name Id="2">errWorkPos</Name>
+				<DisplayName TxtId=""><![CDATA[Cylinder {0} Error Work Pos]]></DisplayName>
+				<Severity>Error</Severity>
+			</EventId>
+			<EventId>
+				<Name Id="3">errLogic</Name>
+				<DisplayName TxtId=""><![CDATA[Cylinder {0} Error Logic]]></DisplayName>
+				<Severity>Error</Severity>
+			</EventId>
+			<Hides>
+				<Hide GUID="{6CEE2BCD-DE63-4218-8B2A-55E28A4BAEF4}"/>
+				<Hide GUID="{3B08C227-EB91-4D95-A4C3-5BF1CCCA116D}"/>
+				<Hide GUID="{849AECCB-1597-4DB1-92A0-8F95DFEC2DDF}"/>
+				<Hide GUID="{DE2A92E8-07C6-49E1-802A-3D0A554B035D}"/>
+				<Hide GUID="{A23CF2C3-0390-42CB-B8A3-C37A44FDC0D4}"/>
+				<Hide GUID="{6015F2FD-9FE6-4FDC-B0B4-78278E8CD60C}"/>
+				<Hide GUID="{7AEB1CFD-BA51-4B7F-8447-3A2F87DC52C1}"/>
+				<Hide GUID="{7E2D8C6D-1934-4830-A503-A694528795C3}"/>
+				<Hide GUID="{7F1BA8CE-2522-4085-B1B5-E56C0BF3DE04}"/>
+				<Hide GUID="{F0A4DDB3-501C-40A8-9711-CFF19D05429F}"/>
+				<Hide GUID="{BDBFE17C-1A45-4280-AE8B-1681E960487E}"/>
+				<Hide GUID="{BEEEA8F3-477D-4B46-A65C-3737B18F0A05}"/>
+				<Hide GUID="{60C2A6DC-92A6-48D4-BBDC-25520B02362D}"/>
+				<Hide GUID="{679D09B8-D3B0-4A8A-9F89-CBF34754F917}"/>
+				<Hide GUID="{9DC664D5-7D07-4F8B-8211-613AEFAC6E78}"/>
+				<Hide GUID="{069CFDC3-DF76-4264-93CE-099E20FFECEE}"/>
+				<Hide GUID="{1382D9E0-19EB-451C-93CB-297EF511AA3A}"/>
+			</Hides>
+		</DataType>
+	</DataTypes>
+</TcModuleClass>

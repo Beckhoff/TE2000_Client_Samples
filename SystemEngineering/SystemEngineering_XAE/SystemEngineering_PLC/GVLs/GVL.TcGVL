@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL" Id="{97bf7fbe-6f15-468d-b11e-ef424d8ad339}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'TcHmiSystemEng.Name' 					:= 'GVL'}
+VAR_GLOBAL	
+	{attribute 'TcHmiSystemEng.Parameter.Name' := 'projectPath'}
+	{attribute 'TcHmiSystemEng.Parameter.Info' := 'infoText'}
+	{attribute 'TcHmiSystemEng.Parameter.GroupName' := 'GVL'}	
+	projectPath			: STRING := 'SystemEngineering_XAE.SystemEngineering_PLC.';
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

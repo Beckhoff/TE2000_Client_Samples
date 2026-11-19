@@ -1,17 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="MAIN" Id="{6897fa1c-d9fc-4690-9cab-da7b27af73be}" SpecialFunc="None">
-    <Declaration><![CDATA[PROGRAM MAIN
+    <Declaration><![CDATA[{attribute 'TcHmiSystemEng.Name' 					:= 'MAIN'}
+PROGRAM MAIN
 VAR
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= 'Machine'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= 'Portal/normal.svg'}	
+	{attribute 'TcHmiSystemEng.Parameter.Name' 		:= 'Machine'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 		:= '/Icons/packaging machine/normal.svg' }
 	fbMachine					: FB_MachineUnit;
 	
 	_isInit      				: BOOL;
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[]]></ST>
+      <ST><![CDATA[fbMachine();
+_isInit := TRUE;]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

@@ -1,0 +1,88 @@
+{
+  "$schema": "../Schema/UserControlConfig.Schema.json",
+  "parameters": [
+    {
+      "allowSymbolExpressionsInObject": true,
+      "defaultValue": {
+        "Custom": {
+          "Image": "",
+          "Text1": "",
+          "Text2": "",
+          "Text3": "",
+          "Text4": ""
+        },
+        "Name": "",
+        "Symbols": {
+          "ButtonLeft": {
+            "Custom": {
+              "Image": "",
+              "State": false,
+              "StateColor": "",
+              "Text": ""
+            },
+            "Symbol": null
+          },
+          "ButtonRight": {
+            "Custom": {
+              "Image": "",
+              "State": false,
+              "StateColor": "",
+              "Text": ""
+            },
+            "Symbol": null
+          },
+          "EventLogger": {
+            "Symbol": null
+          }
+        }
+      },
+      "defaultValueInternal": {
+        "Custom": {
+          "Image": "",
+          "Text1": "",
+          "Text2": "",
+          "Text3": "",
+          "Text4": ""
+        },
+        "Name": "",
+        "Symbols": {
+          "ButtonLeft": {
+            "Custom": {
+              "Image": "",
+              "State": false,
+              "StateColor": "",
+              "Text": ""
+            },
+            "Symbol": null
+          },
+          "ButtonRight": {
+            "Custom": {
+              "Image": "",
+              "State": false,
+              "StateColor": "",
+              "Text": ""
+            },
+            "Symbol": null
+          },
+          "EventLogger": {
+            "Symbol": null
+          }
+        }
+      },
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setFunctionData",
+      "propertyGetterName": "getFunctionData",
+      "refTo": "",
+      "name": "data-tchmi-functiondata",
+      "displayName": "FunctionData",
+      "visible": true,
+      "type": "tchmi:project#/definitions/UcCylinderStruct",
+      "category": "",
+      "description": "",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "FunctionData"
+    }
+  ]
+}

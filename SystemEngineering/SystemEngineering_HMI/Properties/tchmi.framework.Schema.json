@@ -1381,6 +1381,24 @@
           "defaultValueInternal": null
         },
         {
+          "name": "gridAutoColumns",
+          "category": "Layout",
+          "displayName": "Grid Auto Columns",
+          "displayPriority": 15,
+          "description": "Defines the size of columns which are created implicitly, because items are placed outside of the columns defined by 'Grid Template Columns'. The value is a space separated list of column definitions which is repeated for every implicit column. \nA column definition can be a pixel value (42px), percent value (42%), 'max-content' or 'min-content' for automatic sizing based on the widest or narrowest content in the column or '1fr' for deviding the remaining free space in the grid into fractions. \nExample: '100px'",
+          "defaultValue": null,
+          "defaultValueInternal": null
+        },
+        {
+          "name": "gridAutoRows",
+          "category": "Layout",
+          "displayName": "Grid Auto Rows",
+          "displayPriority": 15,
+          "description": "Defines the size of rows which are created implicitly, because items are placed outside of the rows defined by 'Grid Template Rows'. The value is a space separated list of row definitions which is repeated for every implicit row. \nA row definition can be a pixel value (42px), percent value (42%), 'max-content' or 'min-content' for automatic sizing based on the tallest or shortest content in the row or '1fr' for deviding the remaining free space in the grid into fractions. \nExample: '100px'",
+          "defaultValue": null,
+          "defaultValueInternal": null
+        },
+        {
           "name": "gridAutoFlow",
           "category": "Layout",
           "displayName": "Grid Auto Flow",
@@ -1424,6 +1442,15 @@
           "defaultValueInternal": "px"
         },
         {
+          "name": "padding",
+          "category": "Layout",
+          "displayName": "Padding",
+          "displayPriority": 32,
+          "description": "Defines the inner padding between the border of the grid and its items. \nNote: Percentages always refer to the width of the grid, never its height (even for top and bottom).",
+          "defaultValue": null,
+          "defaultValueInternal": null
+        },
+        {
           "name": "justifyItems",
           "category": "Layout",
           "displayName": "Justify Items",
@@ -1463,6 +1490,12 @@
         "gridTemplateRows": {
           "$ref": "tchmi:general#/definitions/String"
         },
+        "gridAutoColumns": {
+          "$ref": "tchmi:general#/definitions/String"
+        },
+        "gridAutoRows": {
+          "$ref": "tchmi:general#/definitions/String"
+        },
         "gridAutoFlow": {
           "$ref": "tchmi:framework#/definitions/TcHmi.Controls.System.TcHmiGridContainer.AutoFlow"
         },
@@ -1477,6 +1510,9 @@
         },
         "rowGapUnit": {
           "$ref": "tchmi:framework#/definitions/MeasurementUnit"
+        },
+        "padding": {
+          "$ref": "tchmi:framework#/definitions/Padding"
         },
         "justifyItems": {
           "$ref": "tchmi:framework#/definitions/TcHmi.Controls.System.TcHmiGridContainer.JustifyItems"
@@ -1623,6 +1659,15 @@
           "defaultValueInternal": "px"
         },
         {
+          "name": "padding",
+          "category": "Layout",
+          "displayName": "Padding",
+          "displayPriority": 37,
+          "description": "Defines the inner padding between the border of the flex container and its items. \nNote: Percentages always refer to the width of the flex container, never its height (even for top and bottom).",
+          "defaultValue": null,
+          "defaultValueInternal": null
+        },
+        {
           "name": "overflowX",
           "category": "Layout",
           "displayName": "Overflow X",
@@ -1666,6 +1711,9 @@
         },
         "rowGapUnit": {
           "$ref": "tchmi:framework#/definitions/MeasurementUnit"
+        },
+        "padding": {
+          "$ref": "tchmi:framework#/definitions/Padding"
         },
         "overflowX": {
           "$ref": "tchmi:framework#/definitions/Overflow"
@@ -4737,10 +4785,14 @@
     "TcHmiDatePicker": {
       "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiDatePicker"
     },
-    "TcHmi.Controls.Beckhoff.TcHmiDatePicker.DateValue": {
-      "title": "Date",
-      "type": "string",
-      "pattern": "^\\d{4}-(?:0\\d|1[0-2])-(?:[0-2]\\d|3[01])$"
+    "TcHmi.Controls.Beckhoff.TcHmiDateRangePicker": {
+      "type": "object",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkControlType": "TcHmiDateRangePicker",
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff"
+    },
+    "TcHmiDateRangePicker": {
+      "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiDateRangePicker"
     },
     "TcHmi.Controls.Beckhoff.TcHmiDateTimePicker": {
       "type": "object",
@@ -4759,6 +4811,15 @@
         "UTC"
       ],
       "default": "UserConfig"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiDateTimeRangePicker": {
+      "type": "object",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkControlType": "TcHmiDateTimeRangePicker",
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff"
+    },
+    "TcHmiDateTimeRangePicker": {
+      "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiDateTimeRangePicker"
     },
     "TcHmi.Controls.Beckhoff.TcHmiEllipse": {
       "type": "object",
@@ -6289,6 +6350,65 @@
         "ZoomXY"
       ],
       "default": "PanX"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiLineChart.ChartStackedAxesPosition": {
+      "title": "ChartStackedAxesPosition",
+      "type": "string",
+      "enum": [
+        "Left",
+        "Right"
+      ],
+      "default": "Left"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiLineChart.ChartStackedAxes": {
+      "$schema": "http://json-schema.org/draft-04/schema",
+      "title": "ChartStackedAxes",
+      "type": "object",
+      "description": "Configures stacked axes: each Y-axis is drawn in its own vertically stacked chart sharing a common X-axis.",
+      "propertiesMeta": [
+        {
+          "name": "enabled",
+          "category": "General",
+          "displayName": "Enabled",
+          "displayPriority": 10,
+          "description": "If true, each Y-axis is drawn in its own vertically stacked chart sharing a common X-axis.",
+          "defaultValue": null,
+          "defaultValueInternal": false
+        },
+        {
+          "name": "axesPosition",
+          "category": "General",
+          "displayName": "Axes Position",
+          "displayPriority": 10,
+          "description": "The side (Left or Right) all Y-axes are placed on while stacked axes are enabled.",
+          "defaultValue": null,
+          "defaultValueInternal": "Left"
+        },
+        {
+          "name": "showEmptyCharts",
+          "category": "General",
+          "displayName": "Show Empty Charts",
+          "displayPriority": 10,
+          "description": "If true, a stacked chart is drawn even when its Y-axis currently has no active data; if false, charts without active data are omitted.",
+          "defaultValue": null,
+          "defaultValueInternal": false
+        }
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "axesPosition": {
+          "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiLineChart.ChartStackedAxesPosition"
+        },
+        "showEmptyCharts": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ]
     },
     "TcHmi.Controls.Beckhoff.TcHmiLineChart.ChartLineGraphDataDefinitionList": {
       "title": "ChartLineGraphDataDefinitionList",
@@ -7889,6 +8009,15 @@
     "TcHmiPermissionManagement": {
       "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiPermissionManagement"
     },
+    "TcHmi.Controls.Beckhoff.TcHmiPermissionManagement.ResourceType": {
+      "title": "ResourceType",
+      "type": "string",
+      "enum": [
+        "Symbols",
+        "Files"
+      ],
+      "default": "Symbols"
+    },
     "FillMode": {
       "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiPolygon.FillMode"
     },
@@ -8496,6 +8625,14 @@
         "Right",
         "Bottom",
         "Left"
+      ]
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiTabNavigation.TextOrientation": {
+      "title": "TextOrientation",
+      "type": "string",
+      "enum": [
+        "Horizontal",
+        "Vertical"
       ]
     },
     "TcHmi.Controls.Beckhoff.TcHmiTabNavigation.TabList": {
@@ -10292,6 +10429,65 @@
       ],
       "default": "ZoomX"
     },
+    "TcHmi.Controls.Beckhoff.TcHmiTrendLineChart.ChartStackedAxesPosition": {
+      "title": "ChartStackedAxesPosition",
+      "type": "string",
+      "enum": [
+        "Left",
+        "Right"
+      ],
+      "default": "Left"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiTrendLineChart.ChartStackedAxes": {
+      "$schema": "http://json-schema.org/draft-04/schema",
+      "title": "ChartStackedAxes",
+      "type": "object",
+      "description": "Configures stacked axes: each Y-axis is drawn in its own vertically stacked chart sharing a common X-axis.",
+      "propertiesMeta": [
+        {
+          "name": "enabled",
+          "category": "General",
+          "displayName": "Enabled",
+          "displayPriority": 10,
+          "description": "If true, each Y-axis is drawn in its own vertically stacked chart sharing a common X-axis.",
+          "defaultValue": null,
+          "defaultValueInternal": false
+        },
+        {
+          "name": "axesPosition",
+          "category": "General",
+          "displayName": "Axes Position",
+          "displayPriority": 10,
+          "description": "The side (Left or Right) all Y-axes are placed on while stacked axes are enabled.",
+          "defaultValue": null,
+          "defaultValueInternal": "Left"
+        },
+        {
+          "name": "showEmptyCharts",
+          "category": "General",
+          "displayName": "Show Empty Charts",
+          "displayPriority": 10,
+          "description": "If true, a stacked chart is drawn even when its Y-axis currently has no active data; if false, charts without active data are omitted.",
+          "defaultValue": null,
+          "defaultValueInternal": false
+        }
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "axesPosition": {
+          "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiTrendLineChart.ChartStackedAxesPosition"
+        },
+        "showEmptyCharts": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ]
+    },
     "TcHmi.Controls.Beckhoff.TcHmiTrendLineChart.ChartStart": {
       "title": "ChartStart",
       "anyOf": [
@@ -10582,7 +10778,7 @@
           "category": "General",
           "displayName": "Decimal Places",
           "displayPriority": 10,
-          "description": "Describes whether the decimal places of the axis labeling.",
+          "description": "Describes how many decimal places are shown.",
           "defaultValue": null,
           "defaultValueInternal": 2
         },
@@ -10618,7 +10814,7 @@
           "category": "General",
           "displayName": "Axis Name",
           "displayPriority": 10,
-          "description": "Describes whether the axis name.",
+          "description": "Describes the axis name.",
           "defaultValue": null,
           "defaultValueInternal": "y axis 1"
         },
@@ -11563,6 +11759,106 @@
     },
     "VideoSourceList": {
       "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiVideo.VideoSourceList"
+    },
+    "TcHmi.Controls.SystemEngineering_Framework.Cylinder": {
+      "type": "object",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkControlType": "Cylinder",
+      "frameworkControlNamespace": "TcHmi.Controls.SystemEngineering_Framework"
+    },
+    "TcHmi.Controls.SystemEngineering_Framework.CylinderStruct": {
+      "properties": {
+        "Name": {
+          "$ref": "tchmi:general#/definitions/String"
+        },
+        "Custom": {
+          "properties": {
+            "ManualMode": {
+              "$ref": "tchmi:general#/definitions/BOOL"
+            },
+            "Text1": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Text2": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Text3": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Text4": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Image": {
+              "$ref": "tchmi:general#/definitions/String"
+            }
+          },
+          "type": "object"
+        },
+        "Symbols": {
+          "properties": {
+            "ButtonLeft": {
+              "properties": {
+                "Custom": {
+                  "properties": {
+                    "Image": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "State": {
+                      "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    "StateColor": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "Text": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    }
+                  },
+                  "type": "object"
+                },
+                "Symbol": {
+                  "$ref": "tchmi:framework#/definitions/Symbol"
+                }
+              },
+              "type": "object"
+            },
+            "ButtonRight": {
+              "properties": {
+                "Custom": {
+                  "properties": {
+                    "Image": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "State": {
+                      "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    "StateColor": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "Text": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    }
+                  },
+                  "type": "object"
+                },
+                "Symbol": {
+                  "$ref": "tchmi:framework#/definitions/Symbol"
+                }
+              },
+              "type": "object"
+            },
+            "EventLogger": {
+              "properties": {
+                "Symbol": {
+                  "$ref": "tchmi:framework#/definitions/Symbol"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
     },
     "TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation": {
       "type": "object",
@@ -14083,6 +14379,34 @@
     },
     "TcHmiParametersAndFunctions": {
       "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiParametersAndFunctions"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiParametersAndFunctions.DirectWriteMode": {
+      "title": "DirectWriteMode",
+      "type": "string",
+      "enum": [
+        "None",
+        "OnTextChange",
+        "OnUserInteractionFinished"
+      ],
+      "default": "None"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiParametersAndFunctions.PreparedValuesMode": {
+      "title": "PreparedValuesMode",
+      "type": "string",
+      "enum": [
+        "Hidden",
+        "Visible"
+      ],
+      "default": "Visible"
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiParametersAndFunctions.ImportTarget": {
+      "title": "ImportTarget",
+      "type": "string",
+      "enum": [
+        "PreparedValue",
+        "PlcValue"
+      ],
+      "default": "PreparedValue"
     },
     "TcHmi.Functions.BaseTemplate.MediaQueryList": {
       "id": "tchmi:framework#/definitions/TcHmi.Functions.BaseTemplate.MediaQueryList",

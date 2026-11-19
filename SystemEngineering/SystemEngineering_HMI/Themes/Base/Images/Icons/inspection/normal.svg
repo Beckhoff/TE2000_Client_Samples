@@ -1,0 +1,22 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+	<g fill="none" stroke="var(--tchmi-normal-color, #4c6374)" stroke-linecap="round" stroke-linejoin="round">
+		<g stroke-width="2px">
+			<rect x="30" y="14" width="32" height="3" rx="1.5" />
+			<rect x="58" y="17" width="4" height="39" rx="2" />
+			<rect x="32" y="17" width="16" height="8" rx="2" />
+			<path d="M35 25 H45 L43 29 H37 Z" />
+			<rect x="24" y="43" width="32" height="4" rx="2" />
+			<path d="M26 47 L30.5 53.5 Q31 55 33 55 H47 Q49 55 49.5 53.5 L54 47" />
+			<rect x="8" y="56" width="64" height="5" rx="2.5" />
+		</g>
+		<circle cx="35" cy="21" r="1" />
+		<circle cx="45" cy="21" r="1" />
+		<line x1="37" y1="29" x2="26" y2="42" stroke-dasharray="2 2" />
+		<line x1="43" y1="29" x2="54" y2="42" stroke-dasharray="2 2" />
+		<rect x="36.5" y="47.5" width="7" height="6" rx="1" />
+		<circle cx="33" cy="50.5" r="1.8" />
+		<circle cx="40" cy="50.5" r="1.8" />
+		<circle cx="47" cy="50.5" r="1.8" />
+		<path d="M13 58.5 H67" stroke-dasharray="4 3" />
+	</g>
+</svg>

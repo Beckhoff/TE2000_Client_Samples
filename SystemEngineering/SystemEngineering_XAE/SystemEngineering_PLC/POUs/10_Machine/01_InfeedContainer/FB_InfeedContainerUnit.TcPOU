@@ -10,13 +10,14 @@ VAR_OUTPUT
 END_VAR
 VAR	
 	{ attribute 'TcHmiSystemEng.Parameter.Name' := 'Cut Cylinder' }
-	_fbCutCylinder			: FB_Cylinder;
+	_fbCutCylinder			: FB_CylinderFrameworkControl;
 	{ attribute 'TcHmiSystemEng.Parameter.Name' := 'Press Cylinder' }
-	_fbPressCylinder		: FB_Cylinder;
+	_fbPressCylinder		: FB_CylinderFrameworkControl;
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[]]></ST>
+      <ST><![CDATA[_fbCutCylinder(I_modeCtrl := I_modeCtrl);
+_fbPressCylinder(I_modeCtrl := I_modeCtrl);]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

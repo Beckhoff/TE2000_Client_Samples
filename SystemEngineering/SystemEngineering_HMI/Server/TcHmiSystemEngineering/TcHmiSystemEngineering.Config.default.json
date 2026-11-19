@@ -2,30 +2,47 @@
     "runtimes": {
         "Runtime1": {
             "adsRuntime": "PLC1",
-            "adsTimestamp": "1793376189000000000",
+            "adsTimestamp": "1795019637000000000",
             "autoSymbolUpdate": false,
             "enableAuditTrail": false,
             "enabled": true,
-            "entryPath": "MAIN",
+            "entryPath": "",
             "isInitializedSymbol": "MAIN::_isInit",
             "restoreSymbolAccessOnUpdate": false,
             "schema": {
                 "definitions": {
-                    "PLC1.ARRAY_0..2_OF-TcSerializedSourceInfoType": {
-                        "items": {
-                            "$ref": "#/definitions/PLC1.TcSerializedSourceInfoType"
+                    "PLC1.E_Mode.hash.3486149158": {
+                        "attributes": {
+                            "generate_implicit_init_function": "",
+                            "qualified_only": "",
+                            "strict": "",
+                            "to_string": ""
                         },
-                        "maxItems": 3,
-                        "minItems": 3,
-                        "type": "array"
-                    },
-                    "PLC1.ARRAY_0..7_OF-BYTE": {
-                        "items": {
-                            "$ref": "tchmi:general#/definitions/BYTE"
-                        },
-                        "maxItems": 8,
-                        "minItems": 8,
-                        "type": "array"
+                        "enum": [
+                            0,
+                            1,
+                            2,
+                            3
+                        ],
+                        "options": [
+                            {
+                                "label": "IDLE",
+                                "value": 0
+                            },
+                            {
+                                "label": "MANUAL",
+                                "value": 1
+                            },
+                            {
+                                "label": "AUTOMATIC",
+                                "value": 2
+                            },
+                            {
+                                "label": "ERROR",
+                                "value": 3
+                            }
+                        ],
+                        "type": "integer"
                     },
                     "PLC1.FB_BaseMainStation": {
                         "additionalProperties": false,
@@ -33,6 +50,16 @@
                             "PouType": "FunctionBlock"
                         },
                         "properties": {
+                            "I_modeCtrl": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/definitions/PLC1.I_Mode"
+                                    },
+                                    {
+                                        "propertyOrder": 1
+                                    }
+                                ]
+                            },
                             "_sStationName": {
                                 "allOf": [
                                     {
@@ -43,53 +70,32 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
                         },
                         "required": [
+                            "I_modeCtrl",
                             "_sStationName"
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_Cylinder.hash.722067731": {
+                    "PLC1.FB_CylinderFrameworkControl.hash.2803406918": {
                         "additionalProperties": false,
                         "attributes": {
                             "PouType": "FunctionBlock",
-                            "TcHmiSystemEng.Parameter.TreeViewImage": "Cylinder/normal.svg"
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Cylinder_normal%/tr%",
+                            "TcHmiSystemEng.Function.Custom.ManualMode": "@this._manualMode",
+                            "TcHmiSystemEng.Function.Custom.Text1": "Base Pos",
+                            "TcHmiSystemEng.Function.Custom.Text2": "Work Pos",
+                            "TcHmiSystemEng.Function.Info": "This is an cylinder information",
+                            "TcHmiSystemEng.Function.Name": "@this._name",
+                            "TcHmiSystemEng.Function.Template": "TcHmi.Controls.SystemEngineering_Framework.Cylinder",
+                            "TcHmiSystemEng.TreeViewImage": "Icons/cylinder/normal.svg",
+                            "reflection": ""
                         },
                         "properties": {
-                            "_alarmErrBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_TcAlarm"
-                                    },
-                                    {
-                                        "propertyOrder": 24
-                                    }
-                                ]
-                            },
-                            "_alarmErrLogic": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_TcAlarm"
-                                    },
-                                    {
-                                        "propertyOrder": 26
-                                    }
-                                ]
-                            },
-                            "_alarmErrWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_TcAlarm"
-                                    },
-                                    {
-                                        "propertyOrder": 25
-                                    }
-                                ]
-                            },
                             "_config": {
                                 "allOf": [
                                     {
@@ -97,19 +103,45 @@
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "Config"
+                                            "TcHmiSystemEng.Name": "Config"
                                         },
-                                        "propertyOrder": 23
+                                        "propertyOrder": 26
                                     }
                                 ]
                             },
-                            "_fbJsonDataType": {
+                            "_hmiToBasePos": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.Tc3_JsonXml.FB_JsonReadWriteDatatype"
+                                        "$ref": "tchmi:general#/definitions/BOOL"
                                     },
                                     {
-                                        "propertyOrder": 27
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_active%/tr%",
+                                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                                            "TcHmiSystemEng.Function.Custom.Text": "Test",
+                                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                                        },
+                                        "propertyOrder": 32
+                                    }
+                                ]
+                            },
+                            "_hmiToWorkPos": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_active%/tr%",
+                                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                                            "TcHmiSystemEng.Function.Custom.Text": "",
+                                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                                        },
+                                        "propertyOrder": 33
                                     }
                                 ]
                             },
@@ -121,10 +153,35 @@
                                     {
                                         "addSymbol": true,
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Info": "Identification name of the cylinder",
-                                            "TcHmiSystemEng.Parameter.Name": "Id"
+                                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                                            "TcHmiSystemEng.Parameter.Name": "id"
                                         },
-                                        "propertyOrder": 18
+                                        "propertyOrder": 19
+                                    }
+                                ]
+                            },
+                            "_instancePath": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/definitions/PLC1.STRING-255.hash.3635085405"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                                        },
+                                        "propertyOrder": 21
+                                    }
+                                ]
+                            },
+                            "_manualMode": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "propertyOrder": 36
                                     }
                                 ]
                             },
@@ -136,157 +193,10 @@
                                     {
                                         "addSymbol": true,
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Info": "Name of the cylinder",
-                                            "TcHmiSystemEng.Parameter.Name": "Name"
+                                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                                            "TcHmiSystemEng.Parameter.Name": "name"
                                         },
-                                        "propertyOrder": 17
-                                    }
-                                ]
-                            },
-                            "_sJsonDoc": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.STRING-2000"
-                                    },
-                                    {
-                                        "propertyOrder": 28
-                                    }
-                                ]
-                            },
-                            "_sensorBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.FB_Input"
-                                    },
-                                    {
-                                        "propertyOrder": 19
-                                    }
-                                ]
-                            },
-                            "_sensorWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.FB_Input"
-                                    },
-                                    {
-                                        "propertyOrder": 20
-                                    }
-                                ]
-                            },
-                            "_ton_ErrBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc2_Standard.TON"
-                                    },
-                                    {
-                                        "propertyOrder": 22
-                                    }
-                                ]
-                            },
-                            "_ton_ErrWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc2_Standard.TON"
-                                    },
-                                    {
-                                        "propertyOrder": 21
-                                    }
-                                ]
-                            },
-                            "busy": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Busy is TRUE at the rising edge of Execute and FALSE when one of the outputs Done, Aborted, or Error is set",
-                                        "propertyOrder": 11
-                                    }
-                                ]
-                            },
-                            "done": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Limit sensor reached or feedback time counted down",
-                                        "propertyOrder": 10
-                                    }
-                                ]
-                            },
-                            "errBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Cannot reach base position",
-                                        "propertyOrder": 12
-                                    }
-                                ]
-                            },
-                            "errLogic": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Both Feedbacks signaled",
-                                        "propertyOrder": 14
-                                    }
-                                ]
-                            },
-                            "errWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Cannot reach work position",
-                                        "propertyOrder": 13
-                                    }
-                                ]
-                            },
-                            "feedBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "enables feed in base direction",
-                                        "propertyOrder": 4
-                                    }
-                                ]
-                            },
-                            "feedWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "enables feed in work direction",
-                                        "propertyOrder": 5
-                                    }
-                                ]
-                            },
-                            "hmiEventDataAlarmErrBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.ST_HmiEventJson"
-                                    },
-                                    {
-                                        "propertyOrder": 6
-                                    }
-                                ]
-                            },
-                            "hmiEventDataAlarmErrWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.ST_HmiEventJson"
-                                    },
-                                    {
-                                        "propertyOrder": 7
+                                        "propertyOrder": 18
                                     }
                                 ]
                             },
@@ -296,117 +206,196 @@
                                         "$ref": "tchmi:general#/definitions/BOOL"
                                     },
                                     {
+                                        "addSymbol": true,
                                         "comment": "TRUE when cylinder is in base position",
-                                        "propertyOrder": 8
-                                    }
-                                ]
-                            },
-                            "inWorkpos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "TRUE when cylinder is in work position",
                                         "propertyOrder": 9
                                     }
                                 ]
                             },
-                            "q_ToBasePos": {
+                            "inWorkPos": {
                                 "allOf": [
                                     {
                                         "$ref": "tchmi:general#/definitions/BOOL"
                                     },
                                     {
-                                        "attributes": {
-                                            "TcDataArea": "Output"
-                                        },
-                                        "comment": "Hardware output",
-                                        "propertyOrder": 15
-                                    }
-                                ]
-                            },
-                            "q_ToWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "TcDataArea": "Output"
-                                        },
-                                        "comment": "Hardware output",
-                                        "propertyOrder": 16
-                                    }
-                                ]
-                            },
-                            "quit": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Resets error with rising edge",
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "toBasePos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "moves cylinder to base position",
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "toWorkPos": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "moves cylinder to work position",
-                                        "propertyOrder": 2
+                                        "addSymbol": true,
+                                        "comment": "TRUE when cylinder is in work position",
+                                        "propertyOrder": 10
                                     }
                                 ]
                             }
                         },
                         "required": [
-                            "quit",
-                            "toWorkPos",
-                            "toBasePos",
-                            "feedBasePos",
-                            "feedWorkPos",
-                            "hmiEventDataAlarmErrBasePos",
-                            "hmiEventDataAlarmErrWorkPos",
                             "inBasePos",
-                            "inWorkpos",
-                            "done",
-                            "busy",
-                            "errBasePos",
-                            "errWorkPos",
-                            "errLogic",
-                            "q_ToBasePos",
-                            "q_ToWorkPos",
+                            "inWorkPos",
                             "_name",
                             "_id",
-                            "_sensorBasePos",
-                            "_sensorWorkPos",
-                            "_ton_ErrWorkPos",
-                            "_ton_ErrBasePos",
+                            "_instancePath",
                             "_config",
-                            "_alarmErrBasePos",
-                            "_alarmErrWorkPos",
-                            "_alarmErrLogic",
-                            "_fbJsonDataType",
-                            "_sJsonDoc"
+                            "_hmiToBasePos",
+                            "_hmiToWorkPos",
+                            "_manualMode"
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_InfeedContainerUnit.hash.2532896517": {
+                    "PLC1.FB_CylinderUserControl.hash.3406234645": {
+                        "additionalProperties": false,
+                        "attributes": {
+                            "PouType": "FunctionBlock",
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Cylinder_normal%/tr%",
+                            "TcHmiSystemEng.Function.Custom.ManualMode": "@this._manualMode",
+                            "TcHmiSystemEng.Function.Custom.Text1": "Base Pos",
+                            "TcHmiSystemEng.Function.Custom.Text2": "Work Pos",
+                            "TcHmiSystemEng.Function.Info": "This is an cylinder information",
+                            "TcHmiSystemEng.Function.Name": "@this._name",
+                            "TcHmiSystemEng.Function.Template": "/UserControls/UcCylinder.usercontrol",
+                            "TcHmiSystemEng.TreeViewImage": "Icons/cylinder/normal.svg",
+                            "reflection": ""
+                        },
+                        "properties": {
+                            "_config": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/definitions/PLC1.ST_CylinderConfig.hash.1221744835"
+                                    },
+                                    {
+                                        "attributes": {
+                                            "TcHmiSystemEng.Name": "Config"
+                                        },
+                                        "propertyOrder": 26
+                                    }
+                                ]
+                            },
+                            "_hmiToBasePos": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_normal%/tr%",
+                                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                                            "TcHmiSystemEng.Function.Custom.Text": "",
+                                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                                        },
+                                        "propertyOrder": 32
+                                    }
+                                ]
+                            },
+                            "_hmiToWorkPos": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_normal%/tr%",
+                                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                                            "TcHmiSystemEng.Function.Custom.Text": "",
+                                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                                        },
+                                        "propertyOrder": 33
+                                    }
+                                ]
+                            },
+                            "_id": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                                            "TcHmiSystemEng.Parameter.Name": "id"
+                                        },
+                                        "propertyOrder": 19
+                                    }
+                                ]
+                            },
+                            "_instancePath": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/definitions/PLC1.STRING-255.hash.3635085405"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                                        },
+                                        "propertyOrder": 21
+                                    }
+                                ]
+                            },
+                            "_manualMode": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "propertyOrder": 36
+                                    }
+                                ]
+                            },
+                            "_name": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                                            "TcHmiSystemEng.Parameter.Name": "name"
+                                        },
+                                        "propertyOrder": 18
+                                    }
+                                ]
+                            },
+                            "inBasePos": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "comment": "TRUE when cylinder is in base position",
+                                        "propertyOrder": 9
+                                    }
+                                ]
+                            },
+                            "inWorkPos": {
+                                "allOf": [
+                                    {
+                                        "$ref": "tchmi:general#/definitions/BOOL"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "comment": "TRUE when cylinder is in work position",
+                                        "propertyOrder": 10
+                                    }
+                                ]
+                            }
+                        },
+                        "required": [
+                            "inBasePos",
+                            "inWorkPos",
+                            "_name",
+                            "_id",
+                            "_instancePath",
+                            "_config",
+                            "_hmiToBasePos",
+                            "_hmiToWorkPos",
+                            "_manualMode"
+                        ],
+                        "type": "object"
+                    },
+                    "PLC1.FB_InfeedContainerUnit.hash.1768852480": {
                         "additionalProperties": false,
                         "attributes": {
                             "$extends": [
@@ -419,26 +408,26 @@
                             "_fbCutCylinder": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_Cylinder.hash.722067731"
+                                        "$ref": "#/definitions/PLC1.FB_CylinderFrameworkControl.hash.2803406918"
                                     },
                                     {
                                         "attributes": {
                                             "TcHmiSystemEng.Parameter.Name": "Cut Cylinder"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
                             "_fbPressCylinder": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_Cylinder.hash.722067731"
+                                        "$ref": "#/definitions/PLC1.FB_CylinderFrameworkControl.hash.2803406918"
                                     },
                                     {
                                         "attributes": {
                                             "TcHmiSystemEng.Parameter.Name": "Press Cylinder"
                                         },
-                                        "propertyOrder": 3
+                                        "propertyOrder": 4
                                     }
                                 ]
                             },
@@ -453,7 +442,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
@@ -465,7 +454,7 @@
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_InfeedFoodUnit.hash.4236687691": {
+                    "PLC1.FB_InfeedFoodUnit.hash.3253203644": {
                         "additionalProperties": false,
                         "attributes": {
                             "$extends": [
@@ -478,13 +467,13 @@
                             "_fbCutCylinder": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_Cylinder.hash.722067731"
+                                        "$ref": "#/definitions/PLC1.FB_CylinderUserControl.hash.3406234645"
                                     },
                                     {
                                         "attributes": {
                                             "TcHmiSystemEng.Parameter.Name": "Cut Cylinder"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
@@ -499,7 +488,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
@@ -510,140 +499,7 @@
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_Input": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "PouType": "FunctionBlock"
-                        },
-                        "properties": {
-                            "force": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "simulates Input",
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "in": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "TcDataArea": "Input"
-                                        },
-                                        "comment": "Hardware Input",
-                                        "propertyOrder": 9
-                                    }
-                                ]
-                            },
-                            "invert": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "inverts the Hardware Input",
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "pt_OFF": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/TIME"
-                                    },
-                                    {
-                                        "comment": "off delay",
-                                        "propertyOrder": 4
-                                    }
-                                ]
-                            },
-                            "pt_ON": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/TIME"
-                                    },
-                                    {
-                                        "comment": "on delay",
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "q": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Signal Delay",
-                                        "propertyOrder": 5
-                                    }
-                                ]
-                            },
-                            "q_DIRECT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "Signal direct",
-                                        "propertyOrder": 8
-                                    }
-                                ]
-                            },
-                            "q_FT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "F_Trig Signal of Q",
-                                        "propertyOrder": 7
-                                    }
-                                ]
-                            },
-                            "q_RT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "R_Trig Signal of Q",
-                                        "propertyOrder": 6
-                                    }
-                                ]
-                            },
-                            "ton": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc2_Standard.TON"
-                                    },
-                                    {
-                                        "propertyOrder": 10
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "force",
-                            "invert",
-                            "pt_ON",
-                            "pt_OFF",
-                            "q",
-                            "q_RT",
-                            "q_FT",
-                            "q_DIRECT",
-                            "in",
-                            "ton"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.FB_InspectionUnit.hash.1665743291": {
+                    "PLC1.FB_InspectionUnit.hash.940702371": {
                         "additionalProperties": false,
                         "attributes": {
                             "$extends": [
@@ -660,7 +516,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 5
+                                        "propertyOrder": 6
                                     }
                                 ]
                             },
@@ -671,7 +527,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 4
+                                        "propertyOrder": 5
                                     }
                                 ]
                             },
@@ -689,7 +545,7 @@
                                             "TcHmiSystemEng.Parameter.Name": "Resolution",
                                             "TcHmiSystemEng.Parameter.Unit": "Undefined preset \"TcHmiSystemEng.Preset.Unit\" used in attribute \"TcHmiSystemEng.Parameter.Unit\""
                                         },
-                                        "propertyOrder": 3
+                                        "propertyOrder": 4
                                     }
                                 ]
                             },
@@ -704,7 +560,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Image of the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station Image"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
@@ -719,7 +575,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
@@ -733,7 +589,7 @@
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_LabelingUnit.hash.2743804949": {
+                    "PLC1.FB_LabelingUnit.hash.285867364": {
                         "additionalProperties": false,
                         "attributes": {
                             "$extends": [
@@ -750,7 +606,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 4
+                                        "propertyOrder": 5
                                     }
                                 ]
                             },
@@ -761,7 +617,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 3
+                                        "propertyOrder": 4
                                     }
                                 ]
                             },
@@ -779,7 +635,7 @@
                                             "TcHmiSystemEng.Parameter.Name": "Label Speed",
                                             "TcHmiSystemEng.Parameter.Unit": "mm/1"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
@@ -794,7 +650,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
@@ -807,94 +663,113 @@
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_MachineUnit.hash.4266988436": {
+                    "PLC1.FB_MachineUnit.hash.409260455": {
                         "additionalProperties": false,
                         "attributes": {
-                            "PouType": "FunctionBlock"
+                            "$implements": [
+                                "#/definitions/PLC1.I_Mode"
+                            ],
+                            "PouType": "FunctionBlock",
+                            "TcImplements": "I_Mode"
                         },
                         "properties": {
                             "_fbInfeedContainer": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_InfeedContainerUnit.hash.2532896517"
+                                        "$ref": "#/definitions/PLC1.FB_InfeedContainerUnit.hash.1768852480"
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "Infeed Container",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "Conveyor/normal.svg"
+                                            "TcHmiSystemEng.Name": "L_Page_InfeedContainer",
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/infeed container/normal.svg"
                                         },
                                         "comment": "stations",
-                                        "propertyOrder": 3
+                                        "propertyOrder": 5
                                     }
                                 ]
                             },
                             "_fbInfeedFood": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_InfeedFoodUnit.hash.4236687691"
+                                        "$ref": "#/definitions/PLC1.FB_InfeedFoodUnit.hash.3253203644"
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "Infeed Food",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "TrayFeeder/normal.svg"
+                                            "TcHmiSystemEng.Name": "L_Page_InfeedFood",
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/infeed food/normal.svg"
                                         },
-                                        "propertyOrder": 4
+                                        "propertyOrder": 6
                                     }
                                 ]
                             },
                             "_fbInspection": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_InspectionUnit.hash.1665743291"
+                                        "$ref": "#/definitions/PLC1.FB_InspectionUnit.hash.940702371"
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "@this._sStationName",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "@this._sImage"
+                                            "TcHmiSystemEng.Name": "L_Page_Inspection",
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/inspection/normal.svg"
                                         },
-                                        "propertyOrder": 5
+                                        "propertyOrder": 7
                                     }
                                 ]
                             },
                             "_fbLabeling": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_LabelingUnit.hash.2743804949"
+                                        "$ref": "#/definitions/PLC1.FB_LabelingUnit.hash.285867364"
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "Labeling",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "Packaging/normal.svg"
+                                            "TcHmiSystemEng.Name": "L_Page_Labeling",
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/labeling/normal.svg"
                                         },
-                                        "propertyOrder": 6
+                                        "propertyOrder": 9
                                     }
                                 ]
                             },
                             "_fbOutfeed": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_OutfeedUnit.hash.2062643886"
+                                        "$ref": "#/definitions/PLC1.FB_OutfeedUnit.hash.2817891997"
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "Outfeed",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "Handling/normal.svg"
+                                            "TcHmiSystemEng.Name": "L_Page_Outfeed",
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/outfeed/normal.svg"
                                         },
-                                        "propertyOrder": 8
+                                        "propertyOrder": 10
                                     }
                                 ]
                             },
                             "_fbSealing": {
                                 "allOf": [
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_SealingUnit.hash.2612353447"
+                                        "$ref": "#/definitions/PLC1.FB_SealingUnit.hash.1533395379"
                                     },
                                     {
                                         "attributes": {
-                                            "TcHmiSystemEng.Parameter.Name": "Sealing",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "Temperature/normal.svg"
+                                            "TcHmiSystemEng.Name": "L_Page_Sealing",
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/sealing/normal.svg"
                                         },
-                                        "propertyOrder": 7
+                                        "propertyOrder": 8
+                                    }
+                                ]
+                            },
+                            "_newMode": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/definitions/PLC1.E_Mode.hash.3486149158"
+                                    },
+                                    {
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Parameter.Info": "Select the machine mode. Only MANUAL enables HMI manual commands. The selected mode is restored when the HMI server starts.",
+                                            "TcHmiSystemEng.Parameter.Name": "Operating mode"
+                                        },
+                                        "propertyOrder": 1
                                     }
                                 ]
                             },
@@ -909,7 +784,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the machine",
                                             "TcHmiSystemEng.Parameter.Name": "Machine name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
@@ -924,24 +799,25 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the version from the machine",
                                             "TcHmiSystemEng.Parameter.Name": "Machine version"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 4
                                     }
                                 ]
                             }
                         },
                         "required": [
+                            "_newMode",
                             "_sMachineName",
                             "_sMachineVersion",
                             "_fbInfeedContainer",
                             "_fbInfeedFood",
                             "_fbInspection",
-                            "_fbLabeling",
                             "_fbSealing",
+                            "_fbLabeling",
                             "_fbOutfeed"
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_OutfeedUnit.hash.2062643886": {
+                    "PLC1.FB_OutfeedUnit.hash.2817891997": {
                         "additionalProperties": false,
                         "attributes": {
                             "$extends": [
@@ -958,7 +834,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 3
+                                        "propertyOrder": 4
                                     }
                                 ]
                             },
@@ -976,7 +852,7 @@
                                             "TcHmiSystemEng.Parameter.Name": "Label Speed",
                                             "TcHmiSystemEng.Parameter.Unit": "mm/1"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
@@ -991,7 +867,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
@@ -1003,7 +879,7 @@
                         ],
                         "type": "object"
                     },
-                    "PLC1.FB_SealingUnit.hash.2612353447": {
+                    "PLC1.FB_SealingUnit.hash.1533395379": {
                         "additionalProperties": false,
                         "attributes": {
                             "$extends": [
@@ -1020,7 +896,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 4
+                                        "propertyOrder": 5
                                     }
                                 ]
                             },
@@ -1031,7 +907,7 @@
                                     },
                                     {
                                         "addSymbol": true,
-                                        "propertyOrder": 3
+                                        "propertyOrder": 4
                                     }
                                 ]
                             },
@@ -1049,7 +925,7 @@
                                             "TcHmiSystemEng.Parameter.Name": "Temperature",
                                             "TcHmiSystemEng.Parameter.Unit": "°C"
                                         },
-                                        "propertyOrder": 2
+                                        "propertyOrder": 3
                                     }
                                 ]
                             },
@@ -1064,7 +940,7 @@
                                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                                             "TcHmiSystemEng.Parameter.Name": "Station name"
                                         },
-                                        "propertyOrder": 1
+                                        "propertyOrder": 2
                                     }
                                 ]
                             }
@@ -1077,269 +953,74 @@
                         ],
                         "type": "object"
                     },
-                    "PLC1.GUID": {
-                        "additionalProperties": false,
+                    "PLC1.GVL-Static.hash.3580333210": {
+                        "allowMapping": false,
+                        "attributes": {
+                            "TcHmiSystemEng.Name": "GVL",
+                            "qualified_only": ""
+                        },
                         "properties": {
-                            "Data1": {
+                            "nLangId_OnlineMonitoring": {
                                 "allOf": [
                                     {
-                                        "$ref": "tchmi:general#/definitions/DWORD"
+                                        "$ref": "tchmi:general#/definitions/DINT"
                                     },
                                     {
-                                        "propertyOrder": 1
+                                        "comment": "language id for online monitoring; English(US)=1033 ; German(Germany)=1031"
                                     }
                                 ]
                             },
-                            "Data2": {
+                            "projectPath": {
                                 "allOf": [
                                     {
-                                        "$ref": "tchmi:general#/definitions/WORD"
+                                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
                                     },
                                     {
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "Data3": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/WORD"
-                                    },
-                                    {
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "Data4": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.ARRAY_0..7_OF-BYTE"
-                                    },
-                                    {
-                                        "propertyOrder": 4
+                                        "addSymbol": true,
+                                        "attributes": {
+                                            "TcHmiSystemEng.Parameter.GroupName": "GVL",
+                                            "TcHmiSystemEng.Parameter.Info": "infoText",
+                                            "TcHmiSystemEng.Parameter.Name": "projectPath"
+                                        }
                                     }
                                 ]
                             }
                         },
-                        "required": [
-                            "Data1",
-                            "Data2",
-                            "Data3",
-                            "Data4"
-                        ],
                         "type": "object"
                     },
-                    "PLC1.ITcIecApplicationBase": {
+                    "PLC1.I_Mode": {
                         "additionalProperties": false,
                         "attributes": {
-                            "$extends": [
-                                "#/definitions/PLC1.ITcUnknown"
-                            ],
-                            "TcExtends": "ITcUnknown"
+                            "TcPlcInterfaceType": ""
                         },
                         "type": "object"
                     },
-                    "PLC1.ITcIecApplicationJson": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "$extends": [
-                                "#/definitions/PLC1.ITcIecApplicationBase"
-                            ],
-                            "TcExtends": "ITcIecApplicationBase"
-                        },
-                        "type": "object"
-                    },
-                    "PLC1.ITcSourceInfo": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "$extends": [
-                                "#/definitions/PLC1.ITcUnknown"
-                            ],
-                            "TcExtends": "ITcUnknown"
-                        },
-                        "type": "object"
-                    },
-                    "PLC1.ITcUnknown": {
-                        "additionalProperties": false,
-                        "type": "object"
-                    },
-                    "PLC1.MAIN-Static.hash.3612153712": {
+                    "PLC1.MAIN-Static.hash.3999569323": {
                         "allowMapping": false,
+                        "attributes": {
+                            "TcHmiSystemEng.Name": "MAIN"
+                        },
                         "properties": {
                             "fbMachine": {
                                 "allOf": [
                                     {
                                         "attributes": {
                                             "TcHmiSystemEng.Parameter.Name": "Machine",
-                                            "TcHmiSystemEng.Parameter.TreeViewImage": "Portal/normal.svg"
+                                            "TcHmiSystemEng.TreeViewImage": "/Icons/packaging machine/normal.svg"
                                         }
                                     },
                                     {
-                                        "$ref": "#/definitions/PLC1.FB_MachineUnit.hash.4266988436"
+                                        "$ref": "#/definitions/PLC1.FB_MachineUnit.hash.409260455"
                                     }
                                 ]
                             }
                         },
                         "type": "object"
                     },
-                    "PLC1.METHOD-RETURNING-BOOL-PARAMETERS-bInCopyCode-BOOL": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/BOOL"
-                            },
-                            {
-                                "function": true,
-                                "writeValue": {
-                                    "additionalProperties": false,
-                                    "type": "object"
-                                }
-                            }
-                        ]
-                    },
-                    "PLC1.METHOD-RETURNING-BOOL-PARAMETERS-bInCopyCode-BOOL--bInitRetains-BOOL": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/BOOL"
-                            },
-                            {
-                                "function": true,
-                                "writeValue": {
-                                    "additionalProperties": false,
-                                    "type": "object"
-                                }
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-BOOL": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/BOOL"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-HRESULT": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/HRESULT"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-SET-STRING-255": {
-                        "allOf": [
-                            {
-                                "$ref": "#/definitions/PLC1.STRING-255"
-                            },
-                            {
-                                "function": true,
-                                "writeValue": {
-                                    "$ref": "#/definitions/PLC1.STRING-255"
-                                }
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-SET-UDINT": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/UDINT"
-                            },
-                            {
-                                "function": true,
-                                "writeValue": {
-                                    "$ref": "tchmi:general#/definitions/UDINT"
-                                }
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-STRING-255": {
-                        "allOf": [
-                            {
-                                "$ref": "#/definitions/PLC1.STRING-255"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-Tc3_EventLogger.I_TcSourceInfo": {
-                        "allOf": [
-                            {
-                                "$ref": "#/definitions/PLC1.Tc3_EventLogger.I_TcSourceInfo"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-TcEventConfirmationState": {
-                        "allOf": [
-                            {
-                                "$ref": "#/definitions/PLC1.TcEventConfirmationState"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-TcEventSeverity": {
-                        "allOf": [
-                            {
-                                "$ref": "#/definitions/PLC1.TcEventSeverity"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-UDINT": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/UDINT"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.PROPERTY-GET-ULINT": {
-                        "allOf": [
-                            {
-                                "$ref": "tchmi:general#/definitions/ULINT"
-                            },
-                            {
-                                "function": true
-                            }
-                        ]
-                    },
-                    "PLC1.STRING-2000": {
-                        "allOf": [
-                            {
-                                "maxLength": 2000
-                            },
-                            {
-                                "$ref": "tchmi:general#/definitions/String"
-                            }
-                        ]
-                    },
-                    "PLC1.STRING-255": {
+                    "PLC1.STRING-255.hash.3635085405": {
                         "allOf": [
                             {
                                 "maxLength": 255
-                            },
-                            {
-                                "$ref": "tchmi:general#/definitions/String"
-                            }
-                        ]
-                    },
-                    "PLC1.STRING-278": {
-                        "allOf": [
-                            {
-                                "maxLength": 278
                             },
                             {
                                 "$ref": "tchmi:general#/definitions/String"
@@ -1465,900 +1146,17 @@
                             "_simulationFeedback"
                         ],
                         "type": "object"
-                    },
-                    "PLC1.ST_HmiEventJson": {
-                        "additionalProperties": false,
-                        "properties": {
-                            "eplan": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
-                                    },
-                                    {
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "popUp": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "eplan",
-                            "popUp"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc2_Standard.TON": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "PouType": "FunctionBlock"
-                        },
-                        "properties": {
-                            "ET": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/TIME"
-                                    },
-                                    {
-                                        "comment": "elapsed time",
-                                        "propertyOrder": 4
-                                    }
-                                ]
-                            },
-                            "IN": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "starts timer with rising edge, resets timer with falling edge",
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "M": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 5
-                                    }
-                                ]
-                            },
-                            "PT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/TIME"
-                                    },
-                                    {
-                                        "comment": "time to pass, before Q is set",
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "Q": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "comment": "gets TRUE, delay time (PT) after a rising edge at IN",
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "StartTime": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/TIME"
-                                    },
-                                    {
-                                        "propertyOrder": 6
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "IN",
-                            "PT",
-                            "Q",
-                            "ET",
-                            "M",
-                            "StartTime"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.FB_AsyncStrResult": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "FbExitVTableIndex": "10",
-                            "FbInitVTableIndex": "11",
-                            "PouType": "FunctionBlock",
-                            "VTableOffset": "439056",
-                            "VfInitVTableIndex": "8",
-                            "conditionalshow_all_locals": "",
-                            "enable_dynamic_creation": "",
-                            "no_explicit_call": "do not call this POU directly"
-                        },
-                        "properties": {
-                            "FB_INIT": {
-                                "$ref": "#/definitions/PLC1.METHOD-RETURNING-BOOL-PARAMETERS-bInCopyCode-BOOL--bInitRetains-BOOL"
-                            },
-                            "FB_exit": {
-                                "$ref": "#/definitions/PLC1.METHOD-RETURNING-BOOL-PARAMETERS-bInCopyCode-BOOL"
-                            },
-                            "bBusy": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-BOOL"
-                            },
-                            "bError": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-BOOL"
-                            },
-                            "hrErrorCode": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-HRESULT"
-                            },
-                            "nStringSize": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-UDINT"
-                            },
-                            "sResult": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-STRING-255"
-                                    }
-                                ]
-                            }
-                        },
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.FB_SourceInfoData": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "$implements": [
-                                "#/definitions/PLC1.ITcSourceInfo"
-                            ],
-                            "PouType": "FunctionBlock",
-                            "TcImplements": "ITcSourceInfo",
-                            "c++_compatible": "",
-                            "no_explicit_call": "do not call this POU directly"
-                        },
-                        "properties": {
-                            "_bCutInstancePathByLastInst": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "_stSourceInfo": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.ST_SourceInfo"
-                                    },
-                                    {
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "aSourceInfoData": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.ARRAY_0..2_OF-TcSerializedSourceInfoType"
-                                    },
-                                    {
-                                        "propertyOrder": 8
-                                    }
-                                ]
-                            },
-                            "bGuidExists": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 5
-                                    }
-                                ]
-                            },
-                            "bIdExists": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 4
-                                    }
-                                ]
-                            },
-                            "bSourceNameIsEqualDefault": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 6
-                                    }
-                                ]
-                            },
-                            "bSourceNameShouldBeDefault": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "propertyOrder": 7
-                                    }
-                                ]
-                            },
-                            "hrInit": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/HRESULT"
-                                    },
-                                    {
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "m_refCnt": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/UDINT"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": ""
-                                        },
-                                        "propertyOrder": 9
-                                    }
-                                ]
-                            },
-                            "nSourceId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-SET-UDINT"
-                            },
-                            "sSourceName": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-SET-STRING-255"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "hrInit",
-                            "_bCutInstancePathByLastInst",
-                            "_stSourceInfo",
-                            "bIdExists",
-                            "bGuidExists",
-                            "bSourceNameIsEqualDefault",
-                            "bSourceNameShouldBeDefault",
-                            "aSourceInfoData",
-                            "m_refCnt"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.FB_TcAlarm": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "$extends": [
-                                "#/definitions/PLC1.Tc3_EventLogger.FB_TcEventBase"
-                            ],
-                            "$implements": [
-                                "#/definitions/PLC1.Tc3_EventLogger.I_ArgumentsChangeListener"
-                            ],
-                            "PouType": "FunctionBlock",
-                            "TcExtends": "Tc3_EventLogger.FB_TcEventBase",
-                            "TcImplements": "Tc3_EventLogger.I_ArgumentsChangeListener",
-                            "conditionalshow_all_locals": "",
-                            "no_explicit_call": "do not call this POU directly",
-                            "reflection": ""
-                        },
-                        "properties": {
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__BBUSY": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__FBRESULT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_AsyncStrResult"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__BBUSY": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 5
-                                    }
-                                ]
-                            },
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__FBRESULT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_AsyncStrResult"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 4
-                                    }
-                                ]
-                            },
-                            "bActive": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-BOOL"
-                            },
-                            "bRaised": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-BOOL"
-                            },
-                            "eConfirmationState": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-TcEventConfirmationState"
-                            },
-                            "eSeverity": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-TcEventSeverity"
-                            },
-                            "fbSourceInfo": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_TcSourceInfo"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": ""
-                                        },
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "ipSourceInfo": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-Tc3_EventLogger.I_TcSourceInfo"
-                            },
-                            "nEventId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-UDINT"
-                            },
-                            "nTimeCleared": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcDisplayTypeGUID": "18071995-0000-0000-0000-000000000046"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-ULINT"
-                                    }
-                                ]
-                            },
-                            "nTimeConfirmed": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcDisplayTypeGUID": "18071995-0000-0000-0000-000000000046"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-ULINT"
-                                    }
-                                ]
-                            },
-                            "nTimeRaised": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcDisplayTypeGUID": "18071995-0000-0000-0000-000000000046"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-ULINT"
-                                    }
-                                ]
-                            },
-                            "nUniqueId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-UDINT"
-                            },
-                            "sEventClassName": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-STRING-255"
-                                    }
-                                ]
-                            },
-                            "sEventText": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-STRING-255"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "fbSourceInfo",
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__FBRESULT",
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__BBUSY",
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__FBRESULT",
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__BBUSY"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.FB_TcEventBase": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "$implements": [
-                                "#/definitions/PLC1.Tc3_EventLogger.I_ArgumentsChangeListener"
-                            ],
-                            "PouType": "FunctionBlock",
-                            "TcImplements": "Tc3_EventLogger.I_ArgumentsChangeListener",
-                            "conditionalshow_all_locals": "",
-                            "no_explicit_call": "do not call this POU directly"
-                        },
-                        "properties": {
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__BBUSY": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__FBRESULT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_AsyncStrResult"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__BBUSY": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/BOOL"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 5
-                                    }
-                                ]
-                            },
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__FBRESULT": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_AsyncStrResult"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": "",
-                                            "implicit_inst_var": ""
-                                        },
-                                        "propertyOrder": 4
-                                    }
-                                ]
-                            },
-                            "eSeverity": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-TcEventSeverity"
-                            },
-                            "fbSourceInfo": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_TcSourceInfo"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": ""
-                                        },
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "ipSourceInfo": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-Tc3_EventLogger.I_TcSourceInfo"
-                            },
-                            "nEventId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-UDINT"
-                            },
-                            "nUniqueId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-UDINT"
-                            },
-                            "sEventClassName": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-STRING-255"
-                                    }
-                                ]
-                            },
-                            "sEventText": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-STRING-255"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "fbSourceInfo",
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__FBRESULT",
-                            "__FB_TCEVENTBASE__REQUESTEVENTCLASSNAME__BBUSY",
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__FBRESULT",
-                            "__FB_TCEVENTBASE__REQUESTEVENTTEXT__BBUSY"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.FB_TcSourceInfo": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "$implements": [
-                                "#/definitions/PLC1.Tc3_EventLogger.I_TcSourceInfo"
-                            ],
-                            "PouType": "FunctionBlock",
-                            "TcImplements": "Tc3_EventLogger.I_TcSourceInfo",
-                            "no_explicit_call": "do not call this POU directly"
-                        },
-                        "properties": {
-                            "fbSrcData": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.Tc3_EventLogger.FB_SourceInfoData"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "conditionalshow": ""
-                                        },
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "nId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-SET-UDINT"
-                            },
-                            "sName": {
-                                "allOf": [
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/definitions/PLC1.PROPERTY-GET-SET-STRING-255"
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "fbSrcData"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.I_ArgumentsChangeListener": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "TcPlcInterfaceType": ""
-                        },
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.I_TcSourceInfo": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "TcPlcInterfaceType": ""
-                        },
-                        "properties": {
-                            "nId": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-UDINT"
-                            },
-                            "sName": {
-                                "$ref": "#/definitions/PLC1.PROPERTY-GET-STRING-255"
-                            }
-                        },
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_EventLogger.ST_SourceInfo": {
-                        "additionalProperties": false,
-                        "properties": {
-                            "guid": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.GUID"
-                                    },
-                                    {
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "nId": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/UDINT"
-                                    },
-                                    {
-                                        "comment": "eg.the PLC instance object ID as owner of the event object",
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            },
-                            "sName": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.STRING-278"
-                                    },
-                                    {
-                                        "attributes": {
-                                            "TcEncoding": "UTF-8"
-                                        },
-                                        "comment": "eg.the symbol name of the function block which created the event",
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "guid",
-                            "nId",
-                            "sName"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.Tc3_JsonXml.FB_JsonReadWriteDatatype": {
-                        "additionalProperties": false,
-                        "attributes": {
-                            "PouType": "FunctionBlock",
-                            "no_explicit_call": "do not call this POU directly"
-                        },
-                        "properties": {
-                            "initStatus": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/HRESULT"
-                                    },
-                                    {
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "ipJson": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.ITcIecApplicationJson"
-                                    },
-                                    {
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "initStatus",
-                            "ipJson"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.TcEventConfirmationState": {
-                        "attributes": {
-                            "plcAttribute_qualified_only": "",
-                            "plcAttribute_strict": ""
-                        },
-                        "enum": [
-                            0,
-                            1,
-                            2,
-                            3,
-                            4
-                        ],
-                        "options": [
-                            {
-                                "label": "NotSupported",
-                                "value": 0
-                            },
-                            {
-                                "label": "NotRequired",
-                                "value": 1
-                            },
-                            {
-                                "label": "WaitForConfirmation",
-                                "value": 2
-                            },
-                            {
-                                "label": "Confirmed",
-                                "value": 3
-                            },
-                            {
-                                "label": "Reset",
-                                "value": 4
-                            }
-                        ],
-                        "type": "integer"
-                    },
-                    "PLC1.TcEventSeverity": {
-                        "attributes": {
-                            "plcAttribute_qualified_only": "",
-                            "plcAttribute_strict": ""
-                        },
-                        "enum": [
-                            0,
-                            1,
-                            2,
-                            3,
-                            4
-                        ],
-                        "options": [
-                            {
-                                "label": "TCEVENTSEVERITY_Verbose",
-                                "value": 0
-                            },
-                            {
-                                "label": "TCEVENTSEVERITY_Info",
-                                "value": 1
-                            },
-                            {
-                                "label": "TCEVENTSEVERITY_Warning",
-                                "value": 2
-                            },
-                            {
-                                "label": "TCEVENTSEVERITY_Error",
-                                "value": 3
-                            },
-                            {
-                                "label": "TCEVENTSEVERITY_Critical",
-                                "value": 4
-                            }
-                        ],
-                        "type": "integer"
-                    },
-                    "PLC1.TcSerializedSourceInfoType": {
-                        "additionalProperties": false,
-                        "properties": {
-                            "cbData": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/UDINT"
-                                    },
-                                    {
-                                        "propertyOrder": 3
-                                    }
-                                ]
-                            },
-                            "eType": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/definitions/PLC1.TcSourceInfoType"
-                                    },
-                                    {
-                                        "propertyOrder": 1
-                                    }
-                                ]
-                            },
-                            "obData": {
-                                "allOf": [
-                                    {
-                                        "$ref": "tchmi:general#/definitions/UDINT"
-                                    },
-                                    {
-                                        "propertyOrder": 2
-                                    }
-                                ]
-                            }
-                        },
-                        "required": [
-                            "eType",
-                            "obData",
-                            "cbData"
-                        ],
-                        "type": "object"
-                    },
-                    "PLC1.TcSourceInfoType": {
-                        "attributes": {
-                            "plcAttribute_qualified_only": "",
-                            "plcAttribute_strict": ""
-                        },
-                        "enum": [
-                            0,
-                            1,
-                            2,
-                            4
-                        ],
-                        "options": [
-                            {
-                                "label": "Undefined",
-                                "value": 0
-                            },
-                            {
-                                "label": "Id",
-                                "value": 1
-                            },
-                            {
-                                "label": "Guid",
-                                "value": 2
-                            },
-                            {
-                                "label": "Name",
-                                "value": 4
-                            }
-                        ],
-                        "type": "integer"
                     }
                 },
                 "properties": {
                     "PLC1": {
                         "allowMapping": false,
                         "properties": {
+                            "GVL": {
+                                "$ref": "#/definitions/PLC1.GVL-Static.hash.3580333210"
+                            },
                             "MAIN": {
-                                "$ref": "#/definitions/PLC1.MAIN-Static.hash.3612153712"
+                                "$ref": "#/definitions/PLC1.MAIN-Static.hash.3999569323"
                             }
                         },
                         "type": "object"
@@ -2366,138 +1164,142 @@
                 },
                 "type": "object"
             },
-            "schemaHash": 3811628597,
+            "schemaHash": 3202834030,
             "symbolValues": {
+                "TcHmiSystemEngineering.Runtime1.PLC1.GVL.projectPath": {
+                    "timestamp": "2026-11-19T05:41:40.4600194Z",
+                    "value": "SystemEngineering_XAE.SystemEngineering_PLC."
+                },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._disableFeedbackBP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
-                    "value": false
+                    "timestamp": "2026-11-19T05:41:40.4600244Z",
+                    "value": true
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._disableFeedbackWP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
-                    "value": false
+                    "timestamp": "2026-11-19T05:41:40.4600266Z",
+                    "value": true
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._invertFeedbackBP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600279Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._invertFeedbackWP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460029Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._simulationFeedback": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460031Z",
                     "value": "PT3S"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._timeout": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600324Z",
                     "value": "PT5S"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._id": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600338Z",
                     "value": "Infeed Container Cut Cylinder"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._name": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600352Z",
                     "value": "Cut Cylinder"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._disableFeedbackBP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600365Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._disableFeedbackWP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460038Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._invertFeedbackBP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600392Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._invertFeedbackWP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600402Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._simulationFeedback": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600412Z",
                     "value": "PT3S"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._timeout": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600423Z",
                     "value": "PT5S"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._id": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600437Z",
                     "value": "Infeed Container Press Cylinder"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._name": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460045Z",
                     "value": "Press Cylinder"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._sStationName": {
-                    "timestamp": "2026-10-30T15:04:48.7763532Z",
-                    "value": null
+                    "timestamp": "2026-11-19T05:41:40.4600466Z",
+                    "value": ""
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._disableFeedbackBP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600484Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._disableFeedbackWP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600497Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._invertFeedbackBP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600507Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._invertFeedbackWP": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600519Z",
                     "value": false
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._simulationFeedback": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460053Z",
                     "value": "PT3S"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._timeout": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460054Z",
                     "value": "PT5S"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._id": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.460055Z",
                     "value": "Infeed Food Cut Cylinder"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._name": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600561Z",
                     "value": "Cut Cylinder"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._sStationName": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600573Z",
                     "value": "Infeed Food"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nResolution": {
-                    "timestamp": "2024-11-13T07:43:08.11324Z",
+                    "timestamp": "2026-11-19T05:41:40.4600584Z",
                     "value": 34.0
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._sImage": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
-                    "value": "Vision/normal.svg"
+                    "timestamp": "2026-11-19T05:41:40.4600595Z",
+                    "value": "Icons/inspection/normal.svg"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._sStationName": {
-                    "timestamp": "2026-10-30T15:04:47.1392654Z",
-                    "value": null
+                    "timestamp": "2026-11-19T05:41:40.4600606Z",
+                    "value": ""
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nSpeed": {
-                    "timestamp": "2024-11-13T07:43:08.11324Z",
+                    "timestamp": "2026-11-19T05:41:40.4600615Z",
                     "value": 0.0
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._sStationName": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600625Z",
                     "value": "Labeling"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._nPickPosition": {
-                    "timestamp": "2024-11-13T07:43:08.11324Z",
+                    "timestamp": "2026-11-19T05:41:40.4600634Z",
                     "value": 0.0
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._sStationName": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600647Z",
                     "value": "Outfeed"
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nTemperature": {
@@ -2505,16 +1307,20 @@
                     "value": 0.0
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._sStationName": {
-                    "timestamp": "2026-10-30T15:03:12.5993429Z",
+                    "timestamp": "2026-11-19T05:41:40.4600657Z",
                     "value": "Sealing"
                 },
+                "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._newMode": {
+                    "timestamp": "2026-11-19T05:41:40.4600668Z",
+                    "value": 1.0
+                },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._sMachineName": {
-                    "timestamp": "2026-10-30T15:04:43.4393996Z",
-                    "value": null
+                    "timestamp": "2026-11-19T05:41:40.4600679Z",
+                    "value": ""
                 },
                 "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._sMachineVersion": {
-                    "timestamp": "2026-10-30T15:04:43.4393996Z",
-                    "value": null
+                    "timestamp": "2026-11-19T05:41:40.4600692Z",
+                    "value": "1.0.0.0"
                 }
             }
         }

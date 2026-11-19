@@ -1,0 +1,418 @@
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder {
+  --cylinder-surface: var(--tchmi-background-color-4);
+  --cylinder-subtle: var(--tchmi-background-color-1);
+  --cylinder-border: var(--tchmi-background-color-2);
+  --cylinder-text: var(--tchmi-foreground-color-1);
+  --cylinder-muted: var(--tchmi-foreground-color-1);
+  --cylinder-accent: var(--tchmi-user-focus-color);
+  --cylinder-action: var(--tchmi-highlight-button-background, var(--cylinder-accent));
+  --cylinder-action-text: var(--tchmi-foreground-color-2);
+  --cylinder-success: var(--tchmi-ready-color);
+  --cylinder-shadow: var(--tchmi-card-shadow);
+  container-type: size;
+  container-name: cylinder;
+  overflow: hidden;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--cylinder-border);
+  border-radius: 14px;
+  background: var(--cylinder-surface);
+  color: var(--cylinder-text);
+  box-shadow: var(--cylinder-shadow);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template [hidden] {
+  display: none !important;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-header,
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-header {
+  justify-content: space-between;
+}
+
+.TcHmi_Controls_Beckhoff_TcHmiParametersAndFunctions .TcHmi_Controls_SystemEngineering_Framework_Cylinder {
+  container-type: inline-size;
+}
+
+.TcHmi_Controls_Beckhoff_TcHmiParametersAndFunctions .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template {
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.TcHmi_Controls_Beckhoff_TcHmiParametersAndFunctions .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-header {
+  display: none;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-name {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-symbol,
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-image {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  color: var(--cylinder-accent);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template[data-has-image="true"] .cylinder-symbol {
+  display: none;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-symbol {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: url("Icons/cylinder.svg") center / contain no-repeat;
+  mask: url("Icons/cylinder.svg") center / contain no-repeat;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-body {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 1.5fr) minmax(80px, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-direction {
+  display: grid;
+  grid-template-rows: minmax(44px, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button {
+  --tchmi-button-font-size: 14px;
+  --tchmi-button-background: var(--cylinder-action);
+  --tchmi-button-text-color: var(--cylinder-action-text);
+  --tchmi-button-border: 1px solid transparent;
+  --tchmi-button-shadow: none;
+  --tchmi-button-background-pressed: var(--cylinder-action);
+  --tchmi-button-text-color-pressed: var(--cylinder-action-text);
+  --tchmi-button-border-pressed: 1px solid transparent;
+  --tchmi-button-shadow-pressed: inset 0 2px 4px var(--tchmi-shadow-color-1);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-command-enabled="false"] {
+  --tchmi-button-background: var(--cylinder-subtle);
+  --tchmi-button-text-color: var(--tchmi-disabled-BeckhoffControl-textcolor);
+  --tchmi-button-border: 1px solid var(--cylinder-border);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button > .TcHmi_Controls_Beckhoff_TcHmiButton {
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-command-enabled="false"] > .TcHmi_Controls_Beckhoff_TcHmiButton {
+  cursor: not-allowed;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button .TcHmi_Controls_Beckhoff_TcHmiButton-template-content-text {
+  box-sizing: border-box;
+  padding: 18px 6px 4px;
+  cursor: inherit;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-has-icon="true"] .TcHmi_Controls_Beckhoff_TcHmiButton-template-content-text {
+  padding-top: 4px;
+}
+
+/* The native button writes its icon size inline; scale structure icons to fit the button instead. */
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button .TcHmi_Controls_Beckhoff_TcHmiButton-template {
+  background-size: contain !important;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-has-icon="true"][data-has-label="true"] .TcHmi_Controls_Beckhoff_TcHmiButton-template-content-text {
+  padding: 4px 6px 4px 40px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button > .TcHmi_Controls_Beckhoff_TcHmiButton:focus-visible {
+  outline: 3px solid var(--cylinder-accent);
+  outline-offset: -4px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 12px;
+  color: var(--cylinder-action-text);
+  pointer-events: none;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-arrow::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 18px;
+  border-top: 2px solid currentColor;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-arrow::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-arrow-right {
+  transform: rotate(180deg);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-command-enabled="false"] .cylinder-arrow {
+  color: var(--tchmi-disabled-BeckhoffControl-textcolor);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-has-icon="true"] .cylinder-arrow {
+  display: none;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--cylinder-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-state-indicator {
+  box-sizing: border-box;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--cylinder-muted);
+  border-radius: 50%;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-state[data-active="true"] {
+  color: var(--cylinder-text);
+  font-weight: 600;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-state[data-active="true"] .cylinder-state-indicator {
+  border-color: var(--cylinder-feedback-color);
+  background: var(--cylinder-feedback-color);
+  box-shadow: inset 0 0 0 2px var(--cylinder-surface);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-information {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 4px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-texts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  font-size: 12px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-texts span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status {
+  display: grid;
+  min-width: 0;
+  border-top: 1px solid var(--cylinder-border);
+  padding-top: 8px;
+  color: var(--cylinder-text);
+  font-size: 12px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-default {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 28px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-default {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-icon {
+  display: none;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template [data-kind="info"] .cylinder-status-info,
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template [data-kind="ready"] .cylinder-status-ready,
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template [data-kind="locked"] .cylinder-status-locked,
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template [data-kind="warning"] .cylinder-status-warning,
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template [data-kind="error"] .cylinder-status-error {
+  display: block;
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-info {
+  color: var(--tchmi-user-focus-color);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-ready {
+  color: var(--tchmi-ready-color);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-warning {
+  color: var(--tchmi-warning-color);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-error {
+  color: var(--tchmi-error-color);
+}
+
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status[data-event="true"] .cylinder-status-text {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button[data-command-enabled="true"] > .TcHmi_Controls_Beckhoff_TcHmiButton:hover:not(.down) {
+    box-shadow: inset 0 0 0 2px var(--cylinder-action-text);
+  }
+}
+
+@container cylinder (max-width: 380px) {
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-body {
+    grid-template-columns: minmax(76px, 1fr) minmax(0, 1.2fr) minmax(76px, 1fr);
+    gap: 6px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-symbol {
+    display: none;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-name {
+    font-size: 14px;
+  }
+}
+
+@container cylinder (max-height: 145px) {
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template {
+    gap: 2px;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-name {
+    font-size: 14px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-symbol,
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-image {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-direction {
+    position: relative;
+    grid-template-rows: minmax(44px, 1fr);
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-state {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 2;
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--cylinder-surface);
+    pointer-events: none;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-state-label {
+    display: none;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-information {
+    gap: 3px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status {
+    padding-top: 0;
+    border-top: 0;
+    font-size: 11px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-default {
+    min-height: 22px;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-status-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-arrow {
+    display: none;
+  }
+
+  .TcHmi_Controls_SystemEngineering_Framework_Cylinder-Template .cylinder-button .TcHmi_Controls_Beckhoff_TcHmiButton-template-content-text {
+    padding: 4px 6px;
+  }
+}

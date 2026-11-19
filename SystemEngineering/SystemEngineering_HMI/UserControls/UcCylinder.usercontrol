@@ -1,0 +1,550 @@
+<div 
+  id="UcCylinder"
+  data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl"
+  data-tchmi-top="0"
+  data-tchmi-left="0"
+  data-tchmi-width="100"
+  data-tchmi-height="100"
+  data-tchmi-width-unit="%"
+  data-tchmi-height-unit="%"
+  data-tchmi-creator-viewport-width="440"
+  data-tchmi-creator-viewport-height="80" data-tchmi-min-width="300" data-tchmi-min-height="80" >
+
+    <div id="UcCylinder_MainGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-right-unit="px" data-tchmi-bottom="0" data-tchmi-top="0" data-tchmi-right="0">
+
+        <script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+            [
+              {
+                "maxWidthUnit": "px",
+                "minWidthUnit": "px",
+                "overflow": false,
+                "width": 80.0,
+                "widthMode": "Value",
+                "widthUnit": "px"
+              },
+              {
+                "maxWidthUnit": "px",
+                "minWidthUnit": "px",
+                "overflow": false,
+                "width": 16.0,
+                "widthMode": "Value",
+                "widthUnit": "px"
+              },
+              {
+                "maxWidthUnit": "px",
+                "minWidthUnit": "px",
+                "overflow": false,
+                "width": 1,
+                "widthMode": "Value",
+                "widthUnit": "factor"
+              },
+              {
+                "maxWidthUnit": "px",
+                "minWidthUnit": "px",
+                "overflow": false,
+                "width": 16.0,
+                "widthMode": "Value",
+                "widthUnit": "px"
+              },
+              {
+                "maxWidthUnit": "px",
+                "minWidthUnit": "px",
+                "overflow": false,
+                "width": 80.0,
+                "widthMode": "Value",
+                "widthUnit": "px"
+              }
+            ]
+        </script>
+        <div id="UcCylinder_ButtonLeft" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-text="%f%%pp%FunctionData::Symbols::ButtonLeft::Custom::Text%/pp%%/f%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-word-wrap="True" data-tchmi-icon="%pp%FunctionData::Symbols::ButtonLeft::Custom::Image%/pp%" data-tchmi-state-symbol="%pp%FunctionData::Symbols::ButtonLeft::Symbol|ReferenceResolution=Value%/pp%" data-tchmi-is-enabled="%pp%FunctionData::Custom::ManualMode%/pp%">
+      <script data-tchmi-target-attribute="data-tchmi-border-radius" type="application/json">
+      {
+        "bottomLeft": 8,
+        "bottomLeftUnit": "px",
+        "topLeft": 8,
+        "topLeftUnit": "px"
+      }
+      </script><script data-tchmi-target-attribute="data-tchmi-access-config" type="application/json">
+[
+  {
+    "accessright": "operate",
+    "group": "__SystemUsers",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "__SystemMaintenanceUsers",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "__SystemGuests",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "OperatorGroup",
+    "permission": "Allow"
+  },
+  {
+    "accessright": "operate",
+    "group": "GuestGroup",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "ReviewerGroup",
+    "permission": "Deny"
+  }
+]
+</script>
+    </div>
+        <div id="UcCylinder_ButtonRight" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-grid-column-index="4" data-tchmi-grid-row-index="0" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-text="%pp%FunctionData::Symbols::ButtonRight::Custom::Text%/pp%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-word-wrap="True" data-tchmi-icon="%pp%FunctionData::Symbols::ButtonRight::Custom::Image%/pp%" data-tchmi-state-symbol="%pp%FunctionData::Symbols::ButtonRight::Symbol|ReferenceResolution=Value%/pp%" data-tchmi-is-enabled="%pp%FunctionData::Custom::ManualMode%/pp%">
+      <script data-tchmi-target-attribute="data-tchmi-border-radius" type="application/json">
+      {
+        "bottomRight": 8,
+        "bottomRightUnit": "px",
+        "topRight": 8,
+        "topRightUnit": "px"
+      }
+      </script><script data-tchmi-target-attribute="data-tchmi-access-config" type="application/json">
+[
+  {
+    "accessright": "operate",
+    "group": "__SystemUsers",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "__SystemMaintenanceUsers",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "__SystemGuests",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "OperatorGroup",
+    "permission": "Allow"
+  },
+  {
+    "accessright": "operate",
+    "group": "GuestGroup",
+    "permission": "Deny"
+  },
+  {
+    "accessright": "operate",
+    "group": "ReviewerGroup",
+    "permission": "Deny"
+  }
+]
+</script>
+    </div>
+        <div id="UcCylinder_StateLeft" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="0" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%">
+
+            <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+                [
+                  {
+                    "event": "%pp%FunctionData::Symbols::ButtonLeft::Custom::State%/pp%",
+                    "actions": [
+                      {
+                        "objectType": "Condition",
+                        "active": true,
+                        "parts": [
+                          {
+                            "if": [
+                              {
+                                "compare1": {
+                                  "objectType": "Symbol",
+                                  "valueType": "tchmi:general#/definitions/String",
+                                  "symbolExpression": "%ctx%args[0]%/ctx%"
+                                },
+                                "compare2": {
+                                  "objectType": "StaticValue",
+                                  "valueType": "tchmi:general#/definitions/String",
+                                  "value": "true"
+                                },
+                                "compareOperator": "==",
+                                "logic": null
+                              }
+                            ],
+                            "then": [
+                              {
+                                "objectType": "Condition",
+                                "active": true,
+                                "parts": [
+                                  {
+                                    "if": [
+                                      {
+                                        "compare1": {
+                                          "objectType": "Symbol",
+                                          "valueType": "tchmi:general#/definitions/String",
+                                          "symbolExpression": "%pp%FunctionData::Symbols::ButtonLeft::Custom::StateColor%/pp%"
+                                        },
+                                        "compare2": {
+                                          "objectType": "StaticValue",
+                                          "valueType": "tchmi:general#/definitions/String",
+                                          "value": ""
+                                        },
+                                        "compareOperator": "!=",
+                                        "logic": null
+                                      }
+                                    ],
+                                    "then": [
+                                      {
+                                        "objectType": "WriteToSymbol",
+                                        "active": true,
+                                        "symbolExpression": "%ctx%owner::BackgroundColor%/ctx%",
+                                        "value": {
+                                          "objectType": "FunctionExpression",
+                                          "functionExpression": "'{\"color\":\"'+%pp%FunctionData::Symbols::ButtonLeft::Custom::StateColor%/pp%+'\"}'"
+                                        },
+                                        "asyncWait": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "else": [
+                                      {
+                                        "objectType": "WriteToSymbol",
+                                        "active": true,
+                                        "symbolExpression": "%ctx%owner::BackgroundColor%/ctx%",
+                                        "value": {
+                                          "objectType": "StaticValue",
+                                          "valueType": "tchmi:framework#/definitions/Color",
+                                          "value": {
+                                            "color": "rgba(48, 255, 81, 1)"
+                                          }
+                                        },
+                                        "asyncWait": true
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "asyncWait": true
+                              }
+                            ]
+                          },
+                          {
+                            "else": [
+                              {
+                                "objectType": "WriteToSymbol",
+                                "active": true,
+                                "symbolExpression": "%ctx%owner::BackgroundColor%/ctx%",
+                                "value": {
+                                  "objectType": "StaticValue",
+                                  "valueType": "tchmi:framework#/definitions/Color",
+                                  "value": {
+                                    "color": "rgba(214, 214, 214, 1)"
+                                  }
+                                },
+                                "asyncWait": true
+                              }
+                            ]
+                          }
+                        ],
+                        "asyncWait": true
+                      }
+                    ]
+                  }
+                ]
+            </script>
+        </div>
+        <div id="UcCylinder_StateRight" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-grid-column-index="3" data-tchmi-grid-row-index="0" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%">
+
+            <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+                [
+                  {
+                    "event": "%pp%FunctionData::Symbols::ButtonRight::Custom::State%/pp%",
+                    "actions": [
+                      {
+                        "objectType": "Condition",
+                        "active": true,
+                        "parts": [
+                          {
+                            "if": [
+                              {
+                                "compare1": {
+                                  "objectType": "Symbol",
+                                  "valueType": "tchmi:general#/definitions/String",
+                                  "symbolExpression": "%ctx%args[0]%/ctx%"
+                                },
+                                "compare2": {
+                                  "objectType": "StaticValue",
+                                  "valueType": "tchmi:general#/definitions/String",
+                                  "value": "true"
+                                },
+                                "compareOperator": "==",
+                                "logic": null
+                              }
+                            ],
+                            "then": [
+                              {
+                                "objectType": "Condition",
+                                "active": true,
+                                "parts": [
+                                  {
+                                    "if": [
+                                      {
+                                        "compare1": {
+                                          "objectType": "Symbol",
+                                          "valueType": "tchmi:general#/definitions/String",
+                                          "symbolExpression": "%pp%FunctionData::Symbols::ButtonRight::Custom::StateColor%/pp%"
+                                        },
+                                        "compare2": {
+                                          "objectType": "StaticValue",
+                                          "valueType": "tchmi:general#/definitions/String",
+                                          "value": ""
+                                        },
+                                        "compareOperator": "!=",
+                                        "logic": null
+                                      }
+                                    ],
+                                    "then": [
+                                      {
+                                        "objectType": "WriteToSymbol",
+                                        "active": true,
+                                        "symbolExpression": "%ctx%owner::BackgroundColor%/ctx%",
+                                        "value": {
+                                          "objectType": "FunctionExpression",
+                                          "functionExpression": "'{\"color\":\"'+%pp%FunctionData::Symbols::ButtonRight::Custom::StateColor%/pp%+'\"}'"
+                                        },
+                                        "asyncWait": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "else": [
+                                      {
+                                        "objectType": "WriteToSymbol",
+                                        "active": true,
+                                        "symbolExpression": "%ctx%owner::BackgroundColor%/ctx%",
+                                        "value": {
+                                          "objectType": "StaticValue",
+                                          "valueType": "tchmi:framework#/definitions/Color",
+                                          "value": {
+                                            "color": "rgba(48, 255, 81, 1)"
+                                          }
+                                        },
+                                        "asyncWait": true
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "asyncWait": true
+                              }
+                            ]
+                          },
+                          {
+                            "else": [
+                              {
+                                "objectType": "WriteToSymbol",
+                                "active": true,
+                                "symbolExpression": "%ctx%owner::BackgroundColor%/ctx%",
+                                "value": {
+                                  "objectType": "StaticValue",
+                                  "valueType": "tchmi:framework#/definitions/Color",
+                                  "value": {
+                                    "color": "rgba(214, 214, 214, 1)"
+                                  }
+                                },
+                                "asyncWait": true
+                              }
+                            ]
+                          }
+                        ],
+                        "asyncWait": true
+                      }
+                    ]
+                  }
+                ]
+            </script>
+        </div>
+        <div id="UcCylinder_TextGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="0" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%">
+
+            <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+                [
+                  {
+                    "height": 32.0,
+                    "heightMode": "Value",
+                    "heightUnit": "px",
+                    "maxHeightUnit": "px",
+                    "minHeightUnit": "px",
+                    "overflow": false
+                  },
+                  {
+                    "height": 1.0,
+                    "heightMode": "Value",
+                    "heightUnit": "factor",
+                    "maxHeightUnit": "px",
+                    "minHeightUnit": "px",
+                    "overflow": false
+                  },
+                  {
+                    "height": 1.0,
+                    "heightMode": "Value",
+                    "heightUnit": "factor",
+                    "maxHeightUnit": "px",
+                    "minHeightUnit": "px",
+                    "overflow": false
+                  }
+                ]
+            </script>
+                        <div id="UcCylinder_SubTextGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="1" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%">
+
+                <script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+                    [
+                      {
+                        "maxWidthUnit": "px",
+                        "minWidthUnit": "px",
+                        "overflow": false,
+                        "width": 1,
+                        "widthMode": "Value",
+                        "widthUnit": "factor"
+                      },
+                      {
+                        "maxWidthUnit": "px",
+                        "minWidthUnit": "px",
+                        "overflow": false,
+                        "width": 1,
+                        "widthMode": "Value",
+                        "widthUnit": "factor"
+                      }
+                    ]
+                </script>
+
+                <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+                    [
+                      {
+                        "height": 1,
+                        "heightMode": "Value",
+                        "heightUnit": "factor",
+                        "maxHeightUnit": "px",
+                        "minHeightUnit": "px",
+                        "overflow": false
+                      }
+                    ]
+                </script>
+                <div id="UcCylinder_Text1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text="%pp%FunctionData::Custom::Text1%/pp%">
+
+
+                </div>
+                <div id="UcCylinder_Text2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="0" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-text="%pp%FunctionData::Custom::Text2%/pp%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center">
+
+                </div>
+            </div>
+                        <div id="UcCylinder_EventLine" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiEventLine" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-height="100" data-tchmi-height-unit="%" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-server-interval="1000" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%">
+
+                <script data-tchmi-target-attribute="data-tchmi-sorting" type="application/json">
+                    [
+                      {
+                        "name": "timeRaised",
+                        "order": "Descending"
+                      }
+                    ]
+                </script>
+
+
+                <script data-tchmi-target-attribute="data-tchmi-message-format" type="application/json">
+                    [
+                      {
+                        "name": "text"
+                      }
+                    ]
+                </script>
+            
+
+
+
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%pp%FunctionData%/pp%",
+    "actions": [
+      {
+        "objectType": "JavaScript",
+        "active": true,
+        "sourceLines": [
+          "if(ctx?.args[0]?.Symbols?.EventLogger?.Symbol){",
+          "    ctx.args[0].Symbols.EventLogger.Symbol.readEx(function (data) {",
+          "        if (data.error === TcHmi.Errors.NONE) {",
+          "            // Handle result value... ",
+          "            let filter = [",
+          "                {",
+          "                    \"path\": \"domain\",",
+          "                    \"comparator\": \"==\",",
+          "                    \"value\": \"TcHmiEventLogger\"",
+          "                },{",
+          "                    \"logic\": \"AND\"",
+          "                },{",
+          "                    \"path\": \"params::sourceName\",",
+          "                    \"comparator\": \"contains\",",
+          "                    \"value\": data.value",
+          "                },{",
+          "                    \"logic\": \"AND\"",
+          "                },{",
+          "                    \"path\": \"alarmState\",",
+          "                    \"comparator\": \"==\",",
+          "                    \"value\": 0",
+          "                }",
+          "            ]",
+          "            ctx.owner.setFilter(filter);",
+          "        } else {",
+          "            // Handle error... ",
+          "        }",
+          "    });",
+          "}"
+        ],
+        "asyncWait": true,
+        "waitMode": "Synchronous"
+      }
+    ]
+  }
+]
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "None"
+}
+</script>
+</div>
+        <div id="UcCylinder_Image" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiImage" data-tchmi-height="32" data-tchmi-height-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="32" data-tchmi-width-unit="px" data-tchmi-background-image="%pp%FunctionData::Custom::Image%/pp%" data-tchmi-right-unit="px" data-tchmi-left="0">
+</div>
+</div>
+    </div>
+
+    
+
+    
+
+    <script data-tchmi-target-attribute="data-tchmi-border-color" type="application/json">
+        {
+          "color": "rgba(234, 234, 234, 1)"
+        }
+    </script>
+
+    
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%pp%FunctionData%/pp%",
+    "actions": [
+      {
+        "objectType": "JavaScript",
+        "active": true,
+        "sourceLines": [
+          "//console.log(ctx);"
+        ],
+        "asyncWait": true,
+        "waitMode": "Synchronous"
+      }
+    ]
+  }
+]
+</script>
+</div>

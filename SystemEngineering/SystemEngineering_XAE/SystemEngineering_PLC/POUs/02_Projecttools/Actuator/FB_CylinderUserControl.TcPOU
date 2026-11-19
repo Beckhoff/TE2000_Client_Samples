@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_CylinderUserControl" Id="{1227d95f-626a-47b4-a76e-f2a6931d14c6}" SpecialFunc="None">
+    <Declaration><![CDATA[{ attribute 'TcHmiSystemEng.TreeViewImage' := 'Icons/cylinder/normal.svg' }
+{ attribute 'TcHmiSystemEng.Function.Template' := '/UserControls/UcCylinder.usercontrol' }
+{ attribute 'TcHmiSystemEng.Function.Name' := '@this._name' }
+{ attribute 'TcHmiSystemEng.Function.Info' := 'This is an cylinder information' }
+{ attribute 'TcHmiSystemEng.Function.Custom.Image' := '%tr%TR_Icon_Cylinder_normal%/tr%' }
+{ attribute 'TcHmiSystemEng.Function.Custom.ManualMode' := '@this._manualMode' }
+{ attribute 'TcHmiSystemEng.Function.Custom.Text1' := 'Base Pos' }
+{ attribute 'TcHmiSystemEng.Function.Custom.Text2' := 'Work Pos' }
+{ attribute 'reflection' } 
+FUNCTION_BLOCK FB_CylinderUserControl
+VAR_OUTPUT CONSTANT	
+END_VAR
+VAR_INPUT
+	I_modeCtrl								: I_Mode;	//mode of the superior station/unit, HMI manual functions only in MANUAL
+	quit									: BOOL;	//Resets error with rising edge
+	{ attribute 'TcHmiSymbol.AddSymbol' }
+	toWorkPos								: BOOL;	//moves cylinder to work position
+	{ attribute 'TcHmiSymbol.AddSymbol' }
+	toBasePos								: BOOL := TRUE;	//moves cylinder to base position
+
+	feedBasePos								: BOOL := TRUE;	//enables feed in base direction
+	feedWorkPos								: BOOL := TRUE;	//enables feed in work direction
+	
+	hmiEventDataAlarmErrBasePos				: ST_HmiEventJson;
+	hmiEventDataAlarmErrWorkPos				: ST_HmiEventJson;
+END_VAR                                     			
+VAR_OUTPUT       			
+	{ attribute 'TcHmiSymbol.AddSymbol' }
+	inBasePos								: BOOL;	//TRUE when cylinder is in base position
+	{ attribute 'TcHmiSymbol.AddSymbol' }
+	inWorkPos								: BOOL;	//TRUE when cylinder is in work position
+	done									: BOOL; //Limit sensor reached or feedback time counted down
+	busy									: BOOL;	//Busy is TRUE at the rising edge of Execute and FALSE when one of the outputs Done, Aborted, or Error is set 
+	errBasePos								: BOOL;	//Cannot reach base position
+	errWorkPos								: BOOL;	//Cannot reach work position  
+	errLogic								: BOOL; //Both Feedbacks signaled
+
+	q_ToBasePos						AT  %Q* : BOOL; //Hardware output
+	q_ToWorkPos						AT  %Q* : BOOL; //Hardware output
+END_VAR
+VAR	
+	{ attribute 'TcHmiSystemEng.Parameter.Name' := 'name' }
+	{ attribute 'TcHmiSystemEng.Parameter.Info' := 'nameOfTheCylinder' }
+	_name									: STRING;
+	{ attribute 'TcHmiSystemEng.Parameter.Name' := 'id' }
+	{ attribute 'TcHmiSystemEng.Parameter.Info' := 'infotext' }
+	_id										: STRING;
+	
+	{ attribute 'instance-path' } 
+	{ attribute 'noinit' } 
+	_initInstancePath 	: STRING(255);
+	
+	{ attribute 'TcHmiSystemEng.Function.Name' := 'EventLogger' }
+	_instancePath 		: STRING(255);
+	
+	_sensorBasePos							: FB_Input;
+	_sensorWorkPos							: FB_Input;
+	_ton_ErrWorkPos							: TON;
+	_ton_ErrBasePos							: TON;
+	
+	{ attribute 'TcHmiSystemEng.Name' := 'Config' }
+	_config									: ST_CylinderConfig;
+	
+	_alarmErrBasePos						: FB_TcAlarm;	
+	_alarmErrWorkPos						: FB_TcAlarm;
+	_alarmErrLogic							: FB_TcAlarm;
+	
+  	_fbJsonDataType							: FB_JsonReadWriteDataType;
+  	_sJsonDoc      							: STRING(2000); 
+	
+	{ attribute 'TcHmiSystemEng.Function.Name' := 'ButtonLeft' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.Image' := '%tr%TR_Icon_Previous_normal%/tr%' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.Text' := '' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.State' := '@inBasePos' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.StateColor' := 'rgb(0,153,64)' }
+	_hmiToBasePos							: BOOL;
+	{ attribute 'TcHmiSystemEng.Function.Name' := 'ButtonRight' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.Image' := '%tr%TR_Icon_Next_normal%/tr%' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.Text' := '' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.State' := '@inWorkPos' }
+	{ attribute 'TcHmiSystemEng.Function.Custom.StateColor' := 'rgb(0,153,64)' }
+	_hmiToWorkPos							: BOOL;
+	
+	_rTrigToBasePos							: R_TRIG;
+	_rTrigToWorkPos							: R_TRIG;
+	_manualMode								: BOOL;
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[	(* Cylinder	 IO V2.8					 								       	*)
+	(* Includes functionblock "INPUT" 												*)
+	(********************************************************************************)
+
+(* Messages *********************************************************)
+	Messages();
+
+(* HMI **************************************************************)
+	_manualMode := I_modeCtrl <> 0 AND_THEN I_modeCtrl.Mode = E_Mode.MANUAL;
+	
+	_rTrigToBasePos(CLK:=_hmiToBasePos);
+	_rTrigToWorkPos(CLK:=_hmiToWorkPos);
+	
+	IF _rTrigToBasePos.Q AND _manualMode THEN
+		BasePos();
+	END_IF
+	IF _rTrigToWorkPos.Q AND _manualMode THEN
+		WorkPos();		
+	END_IF
+
+(* Write Output *****************************************************)
+		
+	IF toBasePos AND toWorkPos
+	THEN
+		ON();
+	ELSIF toBasePos
+	THEN
+		BasePos();
+	ELSIF toWorkPos
+	THEN
+		WorkPos();
+	ELSE
+		OFF();
+	END_IF
+
+(* Reedkontakte lesen ***********************************************)
+	_sensorBasePos(
+		force	:= (q_ToBasePos AND NOT inWorkpos AND _config._disableFeedbackBP) OR (inBasePos AND NOT q_ToWorkPos),
+		invert	:= _config._invertFeedbackBP,
+		pt_ON	:= SEL(_config._disableFeedbackBP ,T#0MS,_config._simulationFeedback),
+		pt_OFF	:= ,
+		q_DIRECT=>,
+		q		=> inBasePos,
+		q_RT	=> ,
+		q_FT	=> ,
+		in		=> );
+
+	_sensorWorkPos(
+		force	:= (q_ToWorkPos AND NOT inBasePos AND _config._disableFeedbackWP) OR (inWorkpos AND NOT q_ToBasePos),
+		invert	:= _config._invertFeedbackWP,
+		pt_ON	:= SEL(_config._disableFeedbackWP ,T#0MS,_config._simulationFeedback),
+		pt_OFF	:= ,
+		q_DIRECT=>,
+		q		=> inWorkpos,
+		q_RT	=> ,
+		q_FT	=> ,
+		in		=> );
+                        	
+(* ack Error **********************************************************)
+	IF quit  THEN  Quitting(); END_IF
+
+(* Timeout WorkPos ************************************************)
+	_ton_ErrWorkPos(	IN := q_ToWorkPos AND (NOT inWorkpos OR inBasePos),
+					PT := MAX(_config._timeout,_config._simulationFeedback + T#1S),
+					Q => errWorkPos);
+
+(* Timeout WorkPos ************************************************)
+	_ton_ErrBasePos(	IN := q_ToBasePos AND (NOT inBasePos OR inWorkpos),
+					PT := MAX(_config._timeout,_config._simulationFeedback + T#1S),
+					Q => errBasePos);
+
+(* Senor logic ******************************************************)
+	errLogic								:= inBasePos AND inWorkpos;
+	
+(*********************************************************************)]]></ST>
+    </Implementation>
+    <Method Name="BasePos" Id="{d80c551c-aacc-42b3-8210-755bfeb23277}">
+      <Declaration><![CDATA[METHOD PUBLIC BasePos : BOOL //Return = Done -> InBasePos
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[toWorkPos 				:= q_ToWorkPos		:= FALSE;
+toBasePos 									:= TRUE;
+q_ToBasePos	 								:= feedBasePos AND NOT inBasePos;
+BasePos 				:= done				:= inBasePos;
+busy										:= NOT done; ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Enable" Id="{f738efbf-0508-45ea-8c86-5e343316a28c}">
+      <Declaration><![CDATA[METHOD PUBLIC Enable : BOOL //Return Done = TRUE if WorkPos is TRUE and InWorkPos = TRUE or WorkPos is FALSE and InBasePos is TRUE 
+VAR_INPUT
+	driveToWorkPos													:	BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF driveToWorkPos
+THEN
+	Enable 									:= THIS^.workPos();
+ELSE
+	Enable 									:= THIS^.basePos();
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="FB_Init" Id="{61ed7f63-2073-4ec9-a612-f8fadd557430}">
+      <Declaration><![CDATA[//FB_Init is always available implicitly and it is used primarily for initialization.
+//The return value is not evaluated. For a specific influence, you can also declare the
+//methods explicitly and provide additional code there with the standard initialization
+//code. You can evaluate the return value.
+METHOD FB_Init: BOOL
+VAR_INPUT
+    bInitRetains: BOOL; // TRUE: the retain variables are initialized (reset warm / reset cold)
+    bInCopyCode: BOOL;  // TRUE: the instance will be copied to the copy code afterward (online change)   
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[DELETE2(ADR(_initInstancePath),ADR(_instancePath), SIZEOF(_instancePath),TO_UDINT(LEN(GVL.projectPath)), 1);]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="InError" Id="{85bbbc09-ddb1-46f9-b25b-0253bebb8d11}">
+      <Declaration><![CDATA[PROPERTY PUBLIC InError : Bool]]></Declaration>
+      <Get Name="Get" Id="{b8d37460-bd4e-4d1a-b763-d0ad07fdacb7}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[InError := errBasePos OR errWorkPos OR errLogic;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Init" Id="{c4c57c61-9f82-45c0-ba47-5594f182998c}">
+      <Declaration><![CDATA[{attribute 'call_after_global_init_slot' := '100'}
+METHOD Init : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+_alarmErrBasePos.CreateEx(TC_EVENTS.Cylinder.errBasePos, FALSE, 0);
+_alarmErrBasePos.ipArguments.AddString(_id);
+
+_alarmErrWorkPos.CreateEx(TC_EVENTS.Cylinder.errWorkPos, FALSE, 0);
+_alarmErrWorkPos.ipArguments.AddString(_id);
+
+_alarmErrLogic.CreateEx(TC_EVENTS.Cylinder.errLogic, FALSE, 0);
+_alarmErrLogic.ipArguments.AddString(_id);]]></ST>
+      </Implementation>
+    </Method>
+    <Action Name="Messages" Id="{c2027b02-c857-49bf-8c81-dc71b7231170}">
+      <Implementation>
+        <ST><![CDATA[
+// errBasePos
+IF errBasePos THEN
+	// JSON
+	_sJsonDoc := _fbJsonDataType.GetJsonStringFromSymbol('ST_HmiEventJson', SIZEOF(hmiEventDataAlarmErrBasePos), ADR(hmiEventDataAlarmErrBasePos));
+	_alarmErrBasePos.SetJsonAttribute(_sJsonDoc);
+	_alarmErrBasePos.Raise(0);
+ELSE
+	_alarmErrBasePos.Clear(0, TRUE);
+END_IF
+// errWorkPos
+IF errWorkPos THEN	
+	// JSON
+	_sJsonDoc := _fbJsonDataType.GetJsonStringFromSymbol('ST_HmiEventJson', SIZEOF(hmiEventDataAlarmErrWorkPos), ADR(hmiEventDataAlarmErrWorkPos));
+	_alarmErrWorkPos.SetJsonAttribute(_sJsonDoc);
+	_alarmErrWorkPos.Raise(0);
+ELSE	
+	_alarmErrWorkPos.Clear(0, TRUE);
+END_IF
+// errLogic
+IF errLogic THEN	
+	_alarmErrLogic.Raise(0);
+ELSE
+	_alarmErrLogic.Clear(0, TRUE);
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Property Name="Name" Id="{f303fd2b-c665-4784-bddb-cd2390a31fe3}">
+      <Declaration><![CDATA[PROPERTY Name : STRING]]></Declaration>
+      <Get Name="Get" Id="{f33b20f1-f70e-48a4-989d-0705fc514e86}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Name := _name;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{7512b84d-e7cd-4cfe-bad3-9d8b10e2b192}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_name := Name;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="NoFeed" Id="{60a57e3f-70f6-4018-8367-afe0fd9247f5}">
+      <Declaration><![CDATA[PROPERTY PUBLIC NoFeed : BOOL]]></Declaration>
+      <Get Name="Get" Id="{5d9a926a-9960-4d9b-8141-9ce74926158c}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[NoFeed := toWorkPos and not feedWorkPos or toBasePos and not feedBasePos;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Off" Id="{297b2784-2d14-4a5c-a8c4-2cdc343f9230}">
+      <Declaration><![CDATA[METHOD PUBLIC Off : BOOL //Result = Done 
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[done := busy := q_ToWorkPos := q_ToBasePos 		:= FALSE;
+toBasePos := toWorkPos 							:= FALSE;
+Off												:= TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="On" Id="{0781666c-fa81-439b-aba0-c093e5f18ed5}">
+      <Declaration><![CDATA[METHOD PUBLIC On : BOOL //Result = Done
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[toWorkPos 					:= q_ToWorkPos 	:= feedWorkPos;
+toBasePos 					:= q_ToBasePos	:= feedBasePos;
+done 										:= TRUE;
+busy 										:= TRUE;
+On											:= TRUE;												]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Quitting" Id="{4abbad38-d334-419d-934e-44698f21322e}">
+      <Declaration><![CDATA[METHOD PUBLIC Quitting : BOOL //Result = Quitting active
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_ton_ErrWorkPos(IN := FALSE);
+_ton_ErrBasePos(IN := FALSE);
+errWorkPos	:= errBasePos := errLogic		:= FALSE;
+Quitting									:= FALSE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WorkPos" Id="{dcebcec2-61a8-4bbc-aa95-e2e13080ef8f}">
+      <Declaration><![CDATA[METHOD PUBLIC WorkPos : BOOL //Return = Done -> InWorkPos
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[toBasePos 				:= q_ToBasePos 		:= FALSE;
+toWorkPos									:= TRUE;
+q_ToWorkPos	 								:= feedWorkPos AND NOT inWorkpos;
+WorkPos					:= done 			:= inWorkpos;
+Busy										:= NOT done;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

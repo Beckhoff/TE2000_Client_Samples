@@ -1,0 +1,19 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+	<g fill="none" stroke="var(--tchmi-normal-color, #ffffff)" stroke-linecap="round" stroke-linejoin="round">
+		<g stroke-width="2px">
+			<rect x="37" y="15" width="6" height="5" rx="1.5" />
+			<rect x="20" y="20" width="40" height="5" rx="2" />
+			<rect x="23" y="25" width="34" height="3" rx="1" />
+			<rect x="22" y="33" width="36" height="6" />
+			<circle cx="67" cy="36" r="5" />
+			<rect x="24" y="43" width="32" height="4" rx="2" />
+			<path d="M26 47 L30.5 53.5 Q31 55 33 55 H47 Q49 55 49.5 53.5 L54 47" />
+			<rect x="8" y="56" width="64" height="5" rx="2.5" />
+		</g>
+		<path d="M62 20 H64 V25 L63 27 L62 25 Z" />
+		<path d="M62 36 H58" />
+		<path d="M25 36 H40" />
+		<circle cx="67" cy="36" r="1.5" />
+		<path d="M13 58.5 H67" stroke-dasharray="4 3" />
+	</g>
+</svg>

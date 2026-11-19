@@ -1,10 +1,15 @@
 <?xml version="1.0"?>
-<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.11">
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.28">
 	<Project ProjectGUID="{E5BCD211-BDD6-4DE9-AC46-040DC268C289}" Target64Bit="true" ShowHideConfigurations="#x6">
 		<System>
 			<Settings MaxCpus="12">
 				<Cpu CpuId="5"/>
 			</Settings>
+			<Licenses>
+				<Target>
+					<ManualSelect>{6DC0CB27-851D-4621-90CA-F21935622407}</ManualSelect>
+				</Target>
+			</Licenses>
 			<Tasks>
 				<Task Id="3" Priority="20" CycleTime="100000" AmsPort="350" AdtTasks="true">
 					<Name>PlcTask</Name>
@@ -16,7 +21,7 @@
 		</System>
 		<Plc>
 			<Project GUID="{F0B4A6CD-0966-4CB9-B2DF-0D60823E54EF}" Name="SystemEngineering_PLC" PrjFilePath="SystemEngineering_PLC\SystemEngineering_PLC.plcproj" TmcFilePath="SystemEngineering_PLC\SystemEngineering_PLC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{B5174132-765F-02AB-7AFE-8DFBE96018D2}" TmcPath="SystemEngineering_PLC\SystemEngineering_PLC.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{7C6FE034-BE64-8FA7-4042-52EBBA4EE255}" TmcPath="SystemEngineering_PLC\SystemEngineering_PLC.tmc">
 					<Name>SystemEngineering_PLC Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="2" AreaNo="1">

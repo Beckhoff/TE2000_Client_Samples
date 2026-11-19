@@ -1,0 +1,97 @@
+{
+  "$schema": "../.hmiframework/Schema/ControlDescription.Schema.json",
+  "apiVersion": 1,
+  "name": "Cylinder",
+  "namespace": "TcHmi.Controls.SystemEngineering_Framework",
+  "displayName": "Cylinder",
+  "version": {
+    "full": "1.0.0.0",
+    "major": 1,
+    "minor": 0,
+    "revision": 0,
+    "build": 0
+  },
+  "visible": true,
+  "themeable": "Standard",
+  "base": "TcHmi.Controls.System.TcHmiControl",
+  "description": "Cylinder manual operation with direction buttons, position indicators and event messages.",
+  "properties": {
+    "containerControl": false,
+    "geometry": {
+      "width": 480,
+      "height": 200
+    }
+  },
+  "icons": [
+    {
+      "name": "Icons/16x16.png",
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "template": "Template.html",
+  "dependencyFiles": [
+    {
+      "name": "Cylinder.js",
+      "type": "EsModule",
+      "description": "Contains all the main logic."
+    },
+    {
+      "name": "Style.css",
+      "type": "Stylesheet",
+      "description": "Theme independent style"
+    }
+  ],
+    "themes": {
+        "Base": {
+            "resources": [
+                {
+                    "name": "Themes/Base/Style.css",
+                    "type": "Stylesheet",
+                    "description": "Theme dependent style"
+                }
+            ]
+        },
+        "Base-Dark": {
+            "resources": [
+                {
+                    "name": "Themes/Base-Dark/Style.css",
+                    "type": "Stylesheet",
+                    "description": "Theme dependent style"
+                }
+            ]
+        }
+    },
+  "attributes": [
+    {
+      "name": "data-tchmi-functiondata",
+      "propertyName": "FunctionData",
+      "propertySetterName": "setFunctionData",
+      "propertyGetterName": "getFunctionData",
+      "displayName": "FunctionData",
+      "visible": true,
+      "themeable": "None",
+      "type": "tchmi:framework#/definitions/TcHmi.Controls.SystemEngineering_Framework.CylinderStruct",
+      "category": "Data",
+      "description": "Cylinder labels, manual-mode release, position feedback and command symbol references.",
+      "readOnly": false,
+      "bindable": true,
+      "heritable": true,
+      "allowSymbolExpressionsInObject": true,
+      "defaultValue": null,
+      "defaultValueInternal": null
+    }
+  ],
+  "attributeCategories": [],
+  "functions": [],
+  "events": [],
+  "dataTypes": [
+    {
+      "schema": "Schema/Types.Schema.json"
+    }
+  ],
+  "languages": {
+    "de": "Lang/Language.de.json",
+    "en": "Lang/Language.en.json"
+  }
+}

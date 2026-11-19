@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="I_Mode" Id="{6e36876f-4860-4b08-b4d1-63ea7c1f2205}">
+    <Declaration><![CDATA[INTERFACE I_Mode
+]]></Declaration>
+    <Method Name="ChangeMode" Id="{fbe04bb9-d818-490c-87e8-a6db13a2537d}">
+      <Declaration><![CDATA[METHOD ChangeMode : BOOL
+VAR_INPUT
+	mode			: E_MODE;
+END_VAR
+]]></Declaration>
+    </Method>
+    <Property Name="Mode" Id="{a153348d-7a66-4f4b-9f26-efbe020587bf}">
+      <Declaration><![CDATA[PROPERTY Mode : E_Mode]]></Declaration>
+      <Get Name="Get" Id="{fb1a1884-36ac-46b3-9b85-a209df030d93}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="ModeChangeActive" Id="{14b05c2b-a44b-4f25-9649-c4390eaf1f65}">
+      <Declaration><![CDATA[PROPERTY ModeChangeActive : BOOL]]></Declaration>
+      <Get Name="Get" Id="{229d620e-0ef0-4845-afbc-dac78055168c}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="NewMode" Id="{2a9d06a0-6c78-40e6-86c1-0fa6c5d3f640}">
+      <Declaration><![CDATA[PROPERTY NewMode : E_Mode]]></Declaration>
+      <Set Name="Set" Id="{0e2f1713-2c4b-42ae-bea0-080b60c4b56a}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+  </Itf>
+</TcPlcObject>

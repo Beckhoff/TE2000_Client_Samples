@@ -51,6 +51,16 @@
             "REQUIRED": true,
             "STARTUPTYPE": 1
         },
+        "TcHmiEventLogger": {
+            "ENABLED": true,
+            "METADATA": {
+                "migrationVersion": "1.14"
+            },
+            "NAME": "TcHmiEventLogger",
+            "PATH": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.EventLogger.25.0.319\\runtimes\\win-x64\\native\\",
+            "REQUIRED": false,
+            "STARTUPTYPE": 1
+        },
         "TcHmiLua": {
             "ENABLED": true,
             "METADATA": {
@@ -82,7 +92,7 @@
                 ]
             },
             "NAME": "TcHmiSystemEngineering",
-            "PATH": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.SystemEngineering.25.0.122\\runtimes\\win-x64\\native\\",
+            "PATH": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.SystemEngineering.25.0.319\\runtimes\\win-x64\\native\\",
             "REQUIRED": false,
             "STARTUPTYPE": 1
         },
@@ -99,10 +109,6 @@
         }
     },
     "FILES": {
-        "/": {
-            "ACCESS": 3,
-            "LOGINPAGE": "/Pages/LoginPage.html"
-        },
         "/Properties/tchmicertificates.config.json": {
             "ACCESS": 0,
             "HTTPSTATUSCODE": "404"
@@ -110,10 +116,6 @@
         "/Properties/tchmipublish.config.json": {
             "ACCESS": 0,
             "HTTPSTATUSCODE": "404"
-        },
-        "www/Default.html": {
-            "ACCESS": 3,
-            "LOGINPAGE": "/Pages/LoginPage.html"
         }
     },
     "FILESREGEX": [
@@ -866,8 +868,31 @@
             },
             "USEMAPPING": true
         },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.GVL.projectPath": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::GVL::projectPath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "GVL",
+                            "TcHmiSystemEng.Parameter.Info": "infoText",
+                            "TcHmiSystemEng.Parameter.Name": "projectPath"
+                        }
+                    }
+                ]
+            }
+        },
         "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN._isInit": {
             "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "ADS",
             "DYNAMIC": true,
             "HIDDEN": true,
@@ -876,8 +901,651 @@
                 "$ref": "tchmi:general#/definitions/BOOL"
             }
         },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._disableFeedbackBP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_config::_disableFeedbackBP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Base Position",
+                            "TcHmiSystemEng.Parameter.Info": "Disable the feedback for the base position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Disable Feedback"
+                        },
+                        "propertyOrder": 1
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._disableFeedbackWP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_config::_disableFeedbackWP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Work Position",
+                            "TcHmiSystemEng.Parameter.Info": "Disable the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Disable Feedback"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._invertFeedbackBP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_config::_invertFeedbackBP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Base Position",
+                            "TcHmiSystemEng.Parameter.Info": "Invert the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Invert Feedback"
+                        },
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._invertFeedbackWP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_config::_invertFeedbackWP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Work Position",
+                            "TcHmiSystemEng.Parameter.Info": "Invert the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Invert Feedback"
+                        },
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._simulationFeedback": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_config::_simulationFeedback",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/TIME"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Time",
+                            "TcHmiSystemEng.Parameter.Info": "Work process simulation time",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Max": "T#30S",
+                            "TcHmiSystemEng.Parameter.Min": "T#0S",
+                            "TcHmiSystemEng.Parameter.Name": "Simulation Feedback"
+                        },
+                        "propertyOrder": 6
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._timeout": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_config::_timeout",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/TIME"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Time",
+                            "TcHmiSystemEng.Parameter.Info": "Work process timout",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Max": "T#30S",
+                            "TcHmiSystemEng.Parameter.Min": "T#0S",
+                            "TcHmiSystemEng.Parameter.Name": "Timeout"
+                        },
+                        "propertyOrder": 5
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._hmiToBasePos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_hmiToBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "Test",
+                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                        },
+                        "propertyOrder": 32
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._hmiToWorkPos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_hmiToWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                        },
+                        "propertyOrder": 33
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._id": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_id",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                            "TcHmiSystemEng.Parameter.Name": "id"
+                        },
+                        "propertyOrder": 19
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._instancePath": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_instancePath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.STRING-255"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                        },
+                        "propertyOrder": 21
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._manualMode": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_manualMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "propertyOrder": 36
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._name": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_name",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                            "TcHmiSystemEng.Parameter.Name": "name"
+                        },
+                        "propertyOrder": 18
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder.inBasePos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::inBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in base position",
+                        "propertyOrder": 9
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder.inWorkPos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::inWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in work position",
+                        "propertyOrder": 10
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._disableFeedbackBP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_config::_disableFeedbackBP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Base Position",
+                            "TcHmiSystemEng.Parameter.Info": "Disable the feedback for the base position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Disable Feedback"
+                        },
+                        "propertyOrder": 1
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._disableFeedbackWP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_config::_disableFeedbackWP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Work Position",
+                            "TcHmiSystemEng.Parameter.Info": "Disable the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Disable Feedback"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._invertFeedbackBP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_config::_invertFeedbackBP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Base Position",
+                            "TcHmiSystemEng.Parameter.Info": "Invert the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Invert Feedback"
+                        },
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._invertFeedbackWP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_config::_invertFeedbackWP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Work Position",
+                            "TcHmiSystemEng.Parameter.Info": "Invert the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Invert Feedback"
+                        },
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._simulationFeedback": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_config::_simulationFeedback",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/TIME"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Time",
+                            "TcHmiSystemEng.Parameter.Info": "Work process simulation time",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Max": "T#30S",
+                            "TcHmiSystemEng.Parameter.Min": "T#0S",
+                            "TcHmiSystemEng.Parameter.Name": "Simulation Feedback"
+                        },
+                        "propertyOrder": 6
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._timeout": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_config::_timeout",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/TIME"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Time",
+                            "TcHmiSystemEng.Parameter.Info": "Work process timout",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Max": "T#30S",
+                            "TcHmiSystemEng.Parameter.Min": "T#0S",
+                            "TcHmiSystemEng.Parameter.Name": "Timeout"
+                        },
+                        "propertyOrder": 5
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._hmiToBasePos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_hmiToBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "Test",
+                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                        },
+                        "propertyOrder": 32
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._hmiToWorkPos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_hmiToWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                        },
+                        "propertyOrder": 33
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._id": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_id",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                            "TcHmiSystemEng.Parameter.Name": "id"
+                        },
+                        "propertyOrder": 19
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._instancePath": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_instancePath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.STRING-255"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                        },
+                        "propertyOrder": 21
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._manualMode": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_manualMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "propertyOrder": 36
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._name": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_name",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                            "TcHmiSystemEng.Parameter.Name": "name"
+                        },
+                        "propertyOrder": 18
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder.inBasePos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::inBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in base position",
+                        "propertyOrder": 9
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder.inWorkPos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::inWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in work position",
+                        "propertyOrder": 10
+                    }
+                ]
+            }
+        },
         "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._sStationName": {
             "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "ADS",
             "DYNAMIC": true,
             "HIDDEN": true,
@@ -892,13 +1560,440 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._disableFeedbackBP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_config::_disableFeedbackBP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Base Position",
+                            "TcHmiSystemEng.Parameter.Info": "Disable the feedback for the base position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Disable Feedback"
+                        },
                         "propertyOrder": 1
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._disableFeedbackWP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_config::_disableFeedbackWP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Work Position",
+                            "TcHmiSystemEng.Parameter.Info": "Disable the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Disable Feedback"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._invertFeedbackBP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_config::_invertFeedbackBP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Base Position",
+                            "TcHmiSystemEng.Parameter.Info": "Invert the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Invert Feedback"
+                        },
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._invertFeedbackWP": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_config::_invertFeedbackWP",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Work Position",
+                            "TcHmiSystemEng.Parameter.Info": "Invert the feedback for the work position",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Name": "Invert Feedback"
+                        },
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._simulationFeedback": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_config::_simulationFeedback",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/TIME"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Time",
+                            "TcHmiSystemEng.Parameter.Info": "Work process simulation time",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Max": "T#30S",
+                            "TcHmiSystemEng.Parameter.Min": "T#0S",
+                            "TcHmiSystemEng.Parameter.Name": "Simulation Feedback"
+                        },
+                        "propertyOrder": 6
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._timeout": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_config::_timeout",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/TIME"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "Time",
+                            "TcHmiSystemEng.Parameter.Info": "Work process timout",
+                            "TcHmiSystemEng.Parameter.Layer": "-1",
+                            "TcHmiSystemEng.Parameter.Max": "T#30S",
+                            "TcHmiSystemEng.Parameter.Min": "T#0S",
+                            "TcHmiSystemEng.Parameter.Name": "Timeout"
+                        },
+                        "propertyOrder": 5
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._hmiToBasePos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_hmiToBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_normal%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                        },
+                        "propertyOrder": 32
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._hmiToWorkPos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_hmiToWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_normal%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                        },
+                        "propertyOrder": 33
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._id": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_id",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                            "TcHmiSystemEng.Parameter.Name": "id"
+                        },
+                        "propertyOrder": 19
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._instancePath": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_instancePath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.STRING-255"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                        },
+                        "propertyOrder": 21
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._manualMode": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_manualMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "propertyOrder": 36
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._name": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_name",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                            "TcHmiSystemEng.Parameter.Name": "name"
+                        },
+                        "propertyOrder": 18
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder.inBasePos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::inBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in base position",
+                        "propertyOrder": 9
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder.inWorkPos": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::inWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in work position",
+                        "propertyOrder": 10
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._sStationName": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInfeedFood::_sStationName",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
+                            "TcHmiSystemEng.Parameter.Name": "Station name"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nMaxResolution": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInspection::_nMaxResolution",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "propertyOrder": 6
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nMinResolution": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInspection::_nMinResolution",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "propertyOrder": 5
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nResolution": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInspection::_nResolution",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Resolution of the image",
+                            "TcHmiSystemEng.Parameter.Max": "@_nMaxResolution",
+                            "TcHmiSystemEng.Parameter.Min": "@_nMinResolution",
+                            "TcHmiSystemEng.Parameter.Name": "Resolution",
+                            "TcHmiSystemEng.Parameter.Unit": "TcHmiSystemEng.Preset.Unit"
+                        },
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._sImage": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbInspection::_sImage",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Image of the station",
+                            "TcHmiSystemEng.Parameter.Name": "Station Image"
+                        },
+                        "propertyOrder": 3
                     }
                 ]
             }
         },
         "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._sStationName": {
             "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "ADS",
             "DYNAMIC": true,
             "HIDDEN": true,
@@ -913,6 +2008,241 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nMaxSpeed": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbLabeling::_nMaxSpeed",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "propertyOrder": 5
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nMinSpeed": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbLabeling::_nMinSpeed",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nSpeed": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbLabeling::_nSpeed",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Enter the speed of the label",
+                            "TcHmiSystemEng.Parameter.Max": "@_nMaxSpeed",
+                            "TcHmiSystemEng.Parameter.Min": "@_nMinSpeed",
+                            "TcHmiSystemEng.Parameter.Name": "Label Speed",
+                            "TcHmiSystemEng.Parameter.Unit": "mm/1"
+                        },
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._sStationName": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbLabeling::_sStationName",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
+                            "TcHmiSystemEng.Parameter.Name": "Station name"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._nMaxPickPosition": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbOutfeed::_nMaxPickPosition",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._nPickPosition": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbOutfeed::_nPickPosition",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Enter the speed of the label",
+                            "TcHmiSystemEng.Parameter.Max": "@_nMaxPickPosition",
+                            "TcHmiSystemEng.Parameter.Min": "0",
+                            "TcHmiSystemEng.Parameter.Name": "Label Speed",
+                            "TcHmiSystemEng.Parameter.Unit": "mm/1"
+                        },
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._sStationName": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbOutfeed::_sStationName",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
+                            "TcHmiSystemEng.Parameter.Name": "Station name"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nMinTemperature": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbSealing::_nMinTemperature",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nTemperature": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbSealing::_nTemperature",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Temperature of the sealing",
+                            "TcHmiSystemEng.Parameter.Max": "@_nMaxTemperature",
+                            "TcHmiSystemEng.Parameter.Min": "@_nMinTemperature",
+                            "TcHmiSystemEng.Parameter.Name": "Temperature",
+                            "TcHmiSystemEng.Parameter.Unit": "°C"
+                        },
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._sStationName": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_fbSealing::_sStationName",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
+                            "TcHmiSystemEng.Parameter.Name": "Station name"
+                        },
+                        "propertyOrder": 2
+                    }
+                ]
+            }
+        },
+        "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._newMode": {
+            "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "HIDDEN": true,
+            "MAPPING": "PLC1::MAIN::fbMachine::_newMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.E_Mode"
+                    },
+                    {
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Select the machine mode. Only MANUAL enables HMI manual commands. The selected mode is restored when the HMI server starts.",
+                            "TcHmiSystemEng.Parameter.Name": "Operating mode"
+                        },
                         "propertyOrder": 1
                     }
                 ]
@@ -920,6 +2250,7 @@
         },
         "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._sMachineName": {
             "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "ADS",
             "DYNAMIC": true,
             "HIDDEN": true,
@@ -934,13 +2265,14 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the machine",
                             "TcHmiSystemEng.Parameter.Name": "Machine name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 3
                     }
                 ]
             }
         },
         "ADS.TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._sMachineVersion": {
             "ACCESS": 0,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "ADS",
             "DYNAMIC": true,
             "HIDDEN": true,
@@ -955,7 +2287,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the version from the machine",
                             "TcHmiSystemEng.Parameter.Name": "Machine version"
                         },
-                        "propertyOrder": 2
+                        "propertyOrder": 4
                     }
                 ]
             }
@@ -1186,6 +2518,11 @@
                 ],
                 "writeValue": {
                     "properties": {
+                        "customerData": {
+                            "default": "",
+                            "description": "Stored in the CUSTOMERDATA field of every added symbol.",
+                            "type": "string"
+                        },
                         "domain": {
                             "type": "string"
                         },
@@ -1478,132 +2815,82 @@
             "MAPPING": "Diagnostics",
             "OPTIONS": {},
             "SCHEMA": {
-                "additionalProperties": false,
-                "function": true,
-                "properties": {
-                    "ACCEPTEDSOCKETS": {
-                        "type": "integer"
-                    },
-                    "ACTIVESESSIONS": {
-                        "link": "Sessions",
-                        "type": "integer"
-                    },
-                    "ACTIVESOCKETS": {
-                        "type": "integer"
-                    },
-                    "ARCHITECTURE": {
-                        "type": "string"
-                    },
-                    "DISCOVERY_RUNNING": {
-                        "type": "boolean",
-                        "visibility": "HideInEngineering"
-                    },
-                    "DOTNETCLASSICVERSIONS": {
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array"
-                    },
-                    "DOTNETCOREVERSIONS": {
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array"
-                    },
-                    "DOTNETVERSIONS": {
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array"
-                    },
-                    "LICENSE": {
-                        "properties": {
-                            "CLIENTS": {
-                                "propertyOrder": 2,
-                                "type": "integer"
-                            },
-                            "EXTENSIONS": {
-                                "propertyOrder": 6,
-                                "type": "boolean"
-                            },
-                            "SERVERS": {
-                                "propertyOrder": 1,
-                                "type": "integer"
-                            },
-                            "STATE": {
-                                "default": "Unregistered",
-                                "enum": [
-                                    "Error",
-                                    "Unregistered",
-                                    "Engineering",
-                                    "Demo",
-                                    "Pending",
-                                    "OK"
-                                ],
-                                "propertyOrder": 7,
-                                "type": "string"
-                            },
-                            "TARGETS": {
-                                "propertyOrder": 4,
-                                "type": "integer"
-                            },
-                            "USEDCLIENTS": {
-                                "propertyOrder": 3,
-                                "type": "integer"
-                            },
-                            "USEDTARGETS": {
-                                "propertyOrder": 5,
-                                "type": "integer"
+                "anyOf": [
+                    {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:server#/definitions/diagnostics"
                             }
-                        },
-                        "type": "object"
+                        ],
+                        "function": true,
+                        "versions": [
+                            1.0
+                        ]
                     },
-                    "MEMORYUSAGE": {
-                        "type": "number",
-                        "unit": "megabyte"
-                    },
-                    "REMOTESERVERS": {
-                        "additionalProperties": {
-                            "properties": {
-                                "REMOTE_ERROR": {
-                                    "$ref": "tchmi:general#/definitions/errorDetails"
-                                },
-                                "REMOTE_STATUS": {
-                                    "enum": [
-                                        "Disconnected",
-                                        "Connected",
-                                        "Error",
-                                        "Disabled"
-                                    ],
-                                    "propertyOrder": 1,
-                                    "type": "string"
-                                }
+                    {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:server#/definitions/diagnostics"
                             },
-                            "required": [
-                                "REMOTE_STATUS"
-                            ],
-                            "type": "object"
-                        },
-                        "type": "object"
-                    },
-                    "SERVERTIME": {
-                        "format": "date-time",
-                        "type": "string"
-                    },
-                    "TRAFFICIN": {
-                        "type": "number",
-                        "unit": "byte"
-                    },
-                    "TRAFFICOUT": {
-                        "type": "number",
-                        "unit": "byte"
-                    },
-                    "UPTIME": {
-                        "format": "timespan",
-                        "type": "string"
+                            {
+                                "properties": {
+                                    "DOTNETAPIVERSIONS": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
+                                    "NODEINFO": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "APIVERSIONS": {
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "type": "array"
+                                            },
+                                            "MINIMUMVERSION": {
+                                                "type": "string"
+                                            },
+                                            "RUNTIMES": {
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "PYTHONINFO": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "APIVERSIONS": {
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "type": "array"
+                                            },
+                                            "MINIMUMVERSION": {
+                                                "type": "string"
+                                            },
+                                            "RUNTIMES": {
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        ],
+                        "function": true,
+                        "versions": [
+                            2.0
+                        ]
                     }
-                },
-                "type": "object"
+                ]
             },
             "USEMAPPING": true
         },
@@ -1961,6 +3248,45 @@
                 ],
                 "writeValue": {
                     "type": "string"
+                }
+            },
+            "USEMAPPING": true
+        },
+        "GetUserAccess": {
+            "ACCESS": 3,
+            "DOMAIN": "TcHmiSrv",
+            "DYNAMIC": false,
+            "HIDDEN": true,
+            "MAPPING": "GetUserAccess",
+            "OPTIONS": {},
+            "SCHEMA": {
+                "function": true,
+                "properties": {
+                    "canEdit": {
+                        "description": "Whether the current user may edit the specified user account with AddOrChangeUser or RemoveUser",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "canEdit"
+                ],
+                "type": "object",
+                "writeValue": {
+                    "properties": {
+                        "domain": {
+                            "description": "Domain name of the authentication extension",
+                            "type": "string"
+                        },
+                        "userName": {
+                            "description": "Name of the user without domain prefix",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "userName",
+                        "domain"
+                    ],
+                    "type": "object"
                 }
             },
             "USEMAPPING": true
@@ -3214,6 +4540,125 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiEventLogger.ClearLoggedEvents": {
+            "ACCESS": 3,
+            "DOMAIN": "TcHmiEventLogger",
+            "DYNAMIC": false,
+            "HIDDEN": true,
+            "MAPPING": "ClearLoggedEvents",
+            "OPTIONS": {},
+            "SCHEMA": {
+                "function": true,
+                "writeValue": {
+                    "properties": {
+                        "targetName": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "targetName"
+                    ],
+                    "type": "object"
+                }
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiEventLogger.Config": {
+            "ACCESS": 0,
+            "DOMAIN": "TcHmiEventLogger",
+            "DYNAMIC": false,
+            "HIDDEN": true,
+            "MAPPING": "Config",
+            "OPTIONS": {},
+            "SCHEMA": {},
+            "USEMAPPING": true
+        },
+        "TcHmiEventLogger.Diagnostics": {
+            "ACCESS": 3,
+            "DOMAIN": "TcHmiEventLogger",
+            "DYNAMIC": false,
+            "HIDDEN": true,
+            "MAPPING": "Diagnostics",
+            "OPTIONS": {},
+            "SCHEMA": {
+                "function": true,
+                "properties": {
+                    "TARGET_SYSTEMS": {
+                        "additionalProperties": {
+                            "properties": {
+                                "activeAlarmsCount": {
+                                    "propertyOrder": 10,
+                                    "type": "integer"
+                                },
+                                "cachedAlarmsCount": {
+                                    "propertyOrder": 8,
+                                    "type": "integer",
+                                    "visibility": "HideInEngineering"
+                                },
+                                "cachedInvalidAlarmsCount": {
+                                    "propertyOrder": 9,
+                                    "type": "integer",
+                                    "visibility": "HideInEngineering"
+                                },
+                                "cachedMessagesCount": {
+                                    "propertyOrder": 7,
+                                    "type": "integer",
+                                    "visibility": "HideInEngineering"
+                                },
+                                "connectError": {
+                                    "propertyOrder": 2,
+                                    "type": "string"
+                                },
+                                "connectionState": {
+                                    "propertyOrder": 1,
+                                    "type": "string"
+                                },
+                                "importedAlarmsCount": {
+                                    "propertyOrder": 5,
+                                    "type": "integer"
+                                },
+                                "importedEventsCount": {
+                                    "propertyOrder": 3,
+                                    "type": "integer"
+                                },
+                                "importedInvalidAlarmsCount": {
+                                    "propertyOrder": 6,
+                                    "type": "integer"
+                                },
+                                "importedMessagesCount": {
+                                    "propertyOrder": 4,
+                                    "type": "integer"
+                                }
+                            },
+                            "required": [
+                                "connectionState"
+                            ],
+                            "type": "object"
+                        },
+                        "configDescription": "DESC_TARGET_SYSTEM",
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiEventLogger.ListEnabledTargetSystems": {
+            "ACCESS": 3,
+            "DOMAIN": "TcHmiEventLogger",
+            "DYNAMIC": false,
+            "HIDDEN": true,
+            "MAPPING": "ListEnabledTargetSystems",
+            "OPTIONS": {},
+            "SCHEMA": {
+                "function": true,
+                "items": {
+                    "type": "string"
+                },
+                "type": "array"
+            },
+            "USEMAPPING": true
+        },
         "TcHmiLua.Config": {
             "ACCESS": 0,
             "DOMAIN": "TcHmiLua",
@@ -3519,10 +4964,29 @@
                             ],
                             "type": "object"
                         },
+                        "functionsLicense": {
+                            "enum": [
+                                "NotRequired",
+                                "Available",
+                                "Unavailable"
+                            ],
+                            "type": "string"
+                        },
                         "state": {
                             "type": "string"
                         },
                         "storeSymbolAccessesError": {
+                            "properties": {
+                                "code": {
+                                    "type": "string"
+                                },
+                                "message": {
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "symbolInitError": {
                             "properties": {
                                 "code": {
                                     "type": "string"
@@ -3665,8 +5129,33 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiSystemEngineering.Runtime1.PLC1.GVL.projectPath": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::GVL::projectPath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.GroupName": "GVL",
+                            "TcHmiSystemEng.Parameter.Info": "infoText",
+                            "TcHmiSystemEng.Parameter.Name": "projectPath"
+                        }
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._disableFeedbackBP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3692,6 +5181,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._disableFeedbackWP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3717,6 +5207,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._invertFeedbackBP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3742,6 +5233,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._invertFeedbackWP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3767,6 +5259,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._simulationFeedback": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3794,6 +5287,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._config._timeout": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3819,8 +5313,63 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._hmiToBasePos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_hmiToBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "Test",
+                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                        },
+                        "propertyOrder": 32
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._hmiToWorkPos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_hmiToWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                        },
+                        "propertyOrder": 33
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._id": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3833,10 +5382,53 @@
                     {
                         "addSymbol": true,
                         "attributes": {
-                            "TcHmiSystemEng.Parameter.Info": "Identification name of the cylinder",
-                            "TcHmiSystemEng.Parameter.Name": "Id"
+                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                            "TcHmiSystemEng.Parameter.Name": "id"
                         },
-                        "propertyOrder": 18
+                        "propertyOrder": 19
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._instancePath": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_instancePath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/TcHmiSystemEngineering-PLC1.STRING-255.hash.3635085405"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                        },
+                        "propertyOrder": 21
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._manualMode": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::_manualMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "propertyOrder": 36
                     }
                 ]
             },
@@ -3844,6 +5436,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder._name": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3856,10 +5449,52 @@
                     {
                         "addSymbol": true,
                         "attributes": {
-                            "TcHmiSystemEng.Parameter.Info": "Name of the cylinder",
-                            "TcHmiSystemEng.Parameter.Name": "Name"
+                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                            "TcHmiSystemEng.Parameter.Name": "name"
                         },
-                        "propertyOrder": 17
+                        "propertyOrder": 18
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder.inBasePos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::inBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in base position",
+                        "propertyOrder": 9
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbCutCylinder.inWorkPos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbCutCylinder::inWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in work position",
+                        "propertyOrder": 10
                     }
                 ]
             },
@@ -3867,6 +5502,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._disableFeedbackBP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3892,6 +5528,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._disableFeedbackWP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3917,6 +5554,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._invertFeedbackBP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3942,6 +5580,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._invertFeedbackWP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3967,6 +5606,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._simulationFeedback": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -3994,6 +5634,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._config._timeout": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4019,8 +5660,63 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._hmiToBasePos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_hmiToBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "Test",
+                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                        },
+                        "propertyOrder": 32
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._hmiToWorkPos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_hmiToWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_active%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                        },
+                        "propertyOrder": 33
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._id": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4033,10 +5729,53 @@
                     {
                         "addSymbol": true,
                         "attributes": {
-                            "TcHmiSystemEng.Parameter.Info": "Identification name of the cylinder",
-                            "TcHmiSystemEng.Parameter.Name": "Id"
+                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                            "TcHmiSystemEng.Parameter.Name": "id"
                         },
-                        "propertyOrder": 18
+                        "propertyOrder": 19
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._instancePath": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_instancePath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/TcHmiSystemEngineering-PLC1.STRING-255.hash.3635085405"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                        },
+                        "propertyOrder": 21
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._manualMode": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::_manualMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "propertyOrder": 36
                     }
                 ]
             },
@@ -4044,6 +5783,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder._name": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4056,10 +5796,52 @@
                     {
                         "addSymbol": true,
                         "attributes": {
-                            "TcHmiSystemEng.Parameter.Info": "Name of the cylinder",
-                            "TcHmiSystemEng.Parameter.Name": "Name"
+                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                            "TcHmiSystemEng.Parameter.Name": "name"
                         },
-                        "propertyOrder": 17
+                        "propertyOrder": 18
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder.inBasePos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::inBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in base position",
+                        "propertyOrder": 9
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._fbPressCylinder.inWorkPos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedContainer::_fbPressCylinder::inWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in work position",
+                        "propertyOrder": 10
                     }
                 ]
             },
@@ -4067,6 +5849,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedContainer._sStationName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4082,7 +5865,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 2
                     }
                 ]
             },
@@ -4090,6 +5873,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._disableFeedbackBP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4115,6 +5899,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._disableFeedbackWP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4140,6 +5925,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._invertFeedbackBP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4165,6 +5951,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._invertFeedbackWP": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4190,6 +5977,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._simulationFeedback": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4217,6 +6005,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._config._timeout": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4242,8 +6031,63 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._hmiToBasePos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_hmiToBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Previous_normal%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inBasePos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonLeft"
+                        },
+                        "propertyOrder": 32
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._hmiToWorkPos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_hmiToWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Custom.Image": "%tr%TR_Icon_Next_normal%/tr%",
+                            "TcHmiSystemEng.Function.Custom.State": "@inWorkPos",
+                            "TcHmiSystemEng.Function.Custom.StateColor": "rgb(0,153,64)",
+                            "TcHmiSystemEng.Function.Custom.Text": "",
+                            "TcHmiSystemEng.Function.Name": "ButtonRight"
+                        },
+                        "propertyOrder": 33
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._id": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4256,10 +6100,53 @@
                     {
                         "addSymbol": true,
                         "attributes": {
-                            "TcHmiSystemEng.Parameter.Info": "Identification name of the cylinder",
-                            "TcHmiSystemEng.Parameter.Name": "Id"
+                            "TcHmiSystemEng.Parameter.Info": "infotext",
+                            "TcHmiSystemEng.Parameter.Name": "id"
                         },
-                        "propertyOrder": 18
+                        "propertyOrder": 19
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._instancePath": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_instancePath",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/TcHmiSystemEngineering-PLC1.STRING-255.hash.3635085405"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Function.Name": "EventLogger"
+                        },
+                        "propertyOrder": 21
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._manualMode": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::_manualMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "propertyOrder": 36
                     }
                 ]
             },
@@ -4267,6 +6154,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder._name": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4279,10 +6167,52 @@
                     {
                         "addSymbol": true,
                         "attributes": {
-                            "TcHmiSystemEng.Parameter.Info": "Name of the cylinder",
-                            "TcHmiSystemEng.Parameter.Name": "Name"
+                            "TcHmiSystemEng.Parameter.Info": "nameOfTheCylinder",
+                            "TcHmiSystemEng.Parameter.Name": "name"
                         },
-                        "propertyOrder": 17
+                        "propertyOrder": 18
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder.inBasePos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::inBasePos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in base position",
+                        "propertyOrder": 9
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._fbCutCylinder.inWorkPos": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInfeedFood::_fbCutCylinder::inWorkPos",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "comment": "TRUE when cylinder is in work position",
+                        "propertyOrder": 10
                     }
                 ]
             },
@@ -4290,6 +6220,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInfeedFood._sStationName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4305,7 +6236,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 2
                     }
                 ]
             },
@@ -4313,10 +6244,31 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nMaxResolution": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
             "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInspection::_nMaxResolution",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "propertyOrder": 6
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nMinResolution": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInspection::_nMinResolution",
             "SCHEMA": {
                 "allOf": [
                     {
@@ -4330,27 +6282,9 @@
             },
             "USEMAPPING": true
         },
-        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nMinResolution": {
-            "ACCESS": 3,
-            "DOMAIN": "TcHmiSystemEngineering",
-            "DYNAMIC": true,
-            "HIDDEN": false,
-            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbInspection::_nMinResolution",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:general#/definitions/REAL"
-                    },
-                    {
-                        "addSymbol": true,
-                        "propertyOrder": 4
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._nResolution": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4369,7 +6303,7 @@
                             "TcHmiSystemEng.Parameter.Name": "Resolution",
                             "TcHmiSystemEng.Parameter.Unit": "Undefined preset \"TcHmiSystemEng.Preset.Unit\" used in attribute \"TcHmiSystemEng.Parameter.Unit\""
                         },
-                        "propertyOrder": 3
+                        "propertyOrder": 4
                     }
                 ]
             },
@@ -4377,6 +6311,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._sImage": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4392,7 +6327,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Image of the station",
                             "TcHmiSystemEng.Parameter.Name": "Station Image"
                         },
-                        "propertyOrder": 2
+                        "propertyOrder": 3
                     }
                 ]
             },
@@ -4400,6 +6335,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbInspection._sStationName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4415,7 +6351,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 2
                     }
                 ]
             },
@@ -4423,10 +6359,31 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nMaxSpeed": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
             "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbLabeling::_nMaxSpeed",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "propertyOrder": 5
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nMinSpeed": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbLabeling::_nMinSpeed",
             "SCHEMA": {
                 "allOf": [
                     {
@@ -4440,27 +6397,9 @@
             },
             "USEMAPPING": true
         },
-        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nMinSpeed": {
-            "ACCESS": 3,
-            "DOMAIN": "TcHmiSystemEngineering",
-            "DYNAMIC": true,
-            "HIDDEN": false,
-            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbLabeling::_nMinSpeed",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:general#/definitions/REAL"
-                    },
-                    {
-                        "addSymbol": true,
-                        "propertyOrder": 3
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._nSpeed": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4479,7 +6418,7 @@
                             "TcHmiSystemEng.Parameter.Name": "Label Speed",
                             "TcHmiSystemEng.Parameter.Unit": "mm/1"
                         },
-                        "propertyOrder": 2
+                        "propertyOrder": 3
                     }
                 ]
             },
@@ -4487,6 +6426,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbLabeling._sStationName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4502,7 +6442,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 2
                     }
                 ]
             },
@@ -4510,6 +6450,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._nMaxPickPosition": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4521,7 +6462,7 @@
                     },
                     {
                         "addSymbol": true,
-                        "propertyOrder": 3
+                        "propertyOrder": 4
                     }
                 ]
             },
@@ -4529,6 +6470,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._nPickPosition": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4547,7 +6489,7 @@
                             "TcHmiSystemEng.Parameter.Name": "Label Speed",
                             "TcHmiSystemEng.Parameter.Unit": "mm/1"
                         },
-                        "propertyOrder": 2
+                        "propertyOrder": 3
                     }
                 ]
             },
@@ -4555,6 +6497,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbOutfeed._sStationName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4570,7 +6513,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 2
                     }
                 ]
             },
@@ -4578,10 +6521,31 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nMaxTemperature": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
             "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbSealing::_nMaxTemperature",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/REAL"
+                    },
+                    {
+                        "addSymbol": true,
+                        "propertyOrder": 5
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nMinTemperature": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbSealing::_nMinTemperature",
             "SCHEMA": {
                 "allOf": [
                     {
@@ -4595,27 +6559,9 @@
             },
             "USEMAPPING": true
         },
-        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nMinTemperature": {
-            "ACCESS": 3,
-            "DOMAIN": "TcHmiSystemEngineering",
-            "DYNAMIC": true,
-            "HIDDEN": false,
-            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_fbSealing::_nMinTemperature",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:general#/definitions/REAL"
-                    },
-                    {
-                        "addSymbol": true,
-                        "propertyOrder": 3
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._nTemperature": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4634,7 +6580,7 @@
                             "TcHmiSystemEng.Parameter.Name": "Temperature",
                             "TcHmiSystemEng.Parameter.Unit": "°C"
                         },
-                        "propertyOrder": 2
+                        "propertyOrder": 3
                     }
                 ]
             },
@@ -4642,6 +6588,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._fbSealing._sStationName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4657,6 +6604,30 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the station",
                             "TcHmiSystemEng.Parameter.Name": "Station name"
                         },
+                        "propertyOrder": 2
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._newMode": {
+            "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
+            "DOMAIN": "TcHmiSystemEngineering",
+            "DYNAMIC": true,
+            "HIDDEN": false,
+            "MAPPING": "Runtime1::PLC1::MAIN::fbMachine::_newMode",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/TcHmiSystemEngineering-PLC1.E_Mode.hash.3486149158"
+                    },
+                    {
+                        "addSymbol": true,
+                        "attributes": {
+                            "TcHmiSystemEng.Parameter.Info": "Select the machine mode. Only MANUAL enables HMI manual commands. The selected mode is restored when the HMI server starts.",
+                            "TcHmiSystemEng.Parameter.Name": "Operating mode"
+                        },
                         "propertyOrder": 1
                     }
                 ]
@@ -4665,6 +6636,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._sMachineName": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4680,7 +6652,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the name from the machine",
                             "TcHmiSystemEng.Parameter.Name": "Machine name"
                         },
-                        "propertyOrder": 1
+                        "propertyOrder": 3
                     }
                 ]
             },
@@ -4688,6 +6660,7 @@
         },
         "TcHmiSystemEngineering.Runtime1.PLC1.MAIN.fbMachine._sMachineVersion": {
             "ACCESS": 3,
+            "CUSTOMERDATA": "{\"systemEngineering\":{\"domain\":\"TcHmiSystemEngineering\",\"runtime\":\"Runtime1\"}}",
             "DOMAIN": "TcHmiSystemEngineering",
             "DYNAMIC": true,
             "HIDDEN": false,
@@ -4703,7 +6676,7 @@
                             "TcHmiSystemEng.Parameter.Info": "Enter the version from the machine",
                             "TcHmiSystemEng.Parameter.Name": "Machine version"
                         },
-                        "propertyOrder": 2
+                        "propertyOrder": 4
                     }
                 ]
             },
@@ -4781,29 +6754,77 @@
             "MAPPING": "AddUser",
             "OPTIONS": {},
             "SCHEMA": {
-                "function": true,
-                "writeValue": {
-                    "properties": {
-                        "enabled": {
-                            "description": "Indicates if the user can be used or not.",
-                            "type": "boolean"
-                        },
-                        "password": {
-                            "description": "Password of the user. Only a hash will be stored.",
-                            "format": "masked",
-                            "type": "string"
-                        },
-                        "userName": {
-                            "description": "Name of the user.",
-                            "type": "string"
+                "anyOf": [
+                    {
+                        "function": true,
+                        "versions": [
+                            1.0
+                        ],
+                        "writeValue": {
+                            "properties": {
+                                "enabled": {
+                                    "description": "Indicates if the user can be used or not.",
+                                    "type": "boolean"
+                                },
+                                "password": {
+                                    "description": "Password of the user. Only a hash will be stored.",
+                                    "format": "masked",
+                                    "type": "string"
+                                },
+                                "userName": {
+                                    "description": "Name of the user.",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "userName",
+                                "password"
+                            ],
+                            "type": "object"
                         }
                     },
-                    "required": [
-                        "userName",
-                        "password"
-                    ],
-                    "type": "object"
-                }
+                    {
+                        "function": true,
+                        "versions": [
+                            2.0
+                        ],
+                        "writeValue": {
+                            "properties": {
+                                "callerGroups": {
+                                    "$ref": "tchmi:server#/definitions/userGroups",
+                                    "description": "Groups of the user on whose behalf the user account is written. The call fails if the user account is in a group outside of them, so a user never takes over a user account with more rights."
+                                },
+                                "enabled": {
+                                    "description": "Indicates if the user can be used or not.",
+                                    "type": "boolean"
+                                },
+                                "groups": {
+                                    "$ref": "tchmi:server#/definitions/userGroups",
+                                    "description": "Groups of the user account, written together with the credentials. A new user account is created in '__SystemUsers' if omitted, the groups of an existing user account are kept."
+                                },
+                                "password": {
+                                    "description": "Password of the user. Only a hash will be stored.",
+                                    "format": "masked",
+                                    "type": "string"
+                                },
+                                "replaceExisting": {
+                                    "default": false,
+                                    "description": "Overwrite the user account if it already exists. Otherwise the call fails for an existing user account.",
+                                    "type": "boolean"
+                                },
+                                "userName": {
+                                    "description": "Name of the user.",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "userName",
+                                "password"
+                            ],
+                            "type": "object"
+                        }
+                    }
+                ]
             },
             "USEMAPPING": true
         },
@@ -5263,8 +7284,7 @@
             "FILEACCESS": 0,
             "FILES": {
                 "/Config/ServerState": 1,
-                "/FavIcon.ico": 1,
-                "/Pages/LoginPage.html": 3
+                "/FavIcon.ico": 1
             },
             "SYMBOLACCESS": 0,
             "SYMBOLS": {
@@ -5327,6 +7347,8 @@
                 "Logout": 3,
                 "SetLocale": 3,
                 "SubscribeEvents": 3,
+                "TcHmiEventLogger.Diagnostics": 3,
+                "TcHmiEventLogger.ListEnabledTargetSystems": 3,
                 "TcHmiSqliteLogger.Diagnostics": 3,
                 "TcHmiSystemEngineering.Diagnostics": 3,
                 "TcHmiSystemEngineering.GetChangedSymbolValues": 3,
@@ -5384,11 +7406,12 @@
     "VIDEOSEGMENTSIZE": 1048576,
     "VIRTUALDIRECTORIES": {
         "/": "..\\..\\SystemEngineering_HMI\\",
-        "/Beckhoff.TwinCAT.HMI.BaseTemplate": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.BaseTemplate.14.7.4\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.Controls": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Controls.14.9.11\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.Framework": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Framework.14.7.23\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.Functions": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Functions.14.7.3\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.SystemEngineeringUtils": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.SystemEngineeringUtils.14.3.361\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.BaseTemplate": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.BaseTemplate.14.8.11\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.Controls": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Controls.14.10.41\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.Framework": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Framework.14.8.48\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.Functions": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Functions.14.8.7\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.SystemEngineeringUtils": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.SystemEngineeringUtils.14.8.13\\runtimes\\native1.12-tchmi",
+        "/SystemEngineering_Framework": "..\\..\\SystemEngineering_Framework",
         "/bin": "..\\..\\SystemEngineering_HMI\\bin\\"
     }
 }

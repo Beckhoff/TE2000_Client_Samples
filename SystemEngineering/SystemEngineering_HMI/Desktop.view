@@ -187,47 +187,47 @@
  "iconPressed": "%tr%TR_Icon_Machine_pressed%/tr%",
  "subItems": [
  {
- "id": "Station1",
- "name": "%l%L_Station1%/l%",
- "content": "Pages/Machine/Station1.content",
- "icon": "%tr%TR_Icon_Station1_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Station1_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Station1_pressed%/tr%"},
+ "id": "InfeedContainer",
+ "name": "%l%L_Page_InfeedContainer%/l%",
+ "content": "Pages/Machine/InfeedContainer.content",
+ "icon": "%tr%TR_Icon_InfeedContainer_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_InfeedContainer_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_InfeedContainer_pressed%/tr%"},
 {
- "id": "Station2",
- "name": "%l%L_Station2%/l%",
- "content": "Pages/Machine/Station2.content",
- "icon": "%tr%TR_Icon_Station2_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Station2_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Station2_pressed%/tr%"},
+ "id": "InfeedFood",
+ "name": "%l%L_Page_InfeedFood%/l%",
+ "content": "Pages/Machine/InfeedFood.content",
+ "icon": "%tr%TR_Icon_InfeedFood_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_InfeedFood_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_InfeedFood_pressed%/tr%"},
 {
- "id": "Station3",
- "name": "%l%L_Station3%/l%",
- "content": "Pages/Machine/Station3.content",
- "icon": "%tr%TR_Icon_Station3_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Station3_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Station3_pressed%/tr%"},
+ "id": "Inspection",
+ "name": "%l%L_Page_Inspection%/l%",
+ "content": "Pages/Machine/Inspection.content",
+ "icon": "%tr%TR_Icon_Inspection_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Inspection_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Inspection_pressed%/tr%"},
 {
- "id": "Station4",
- "name": "%l%L_Station4%/l%",
- "content": "Pages/Machine/Station4.content",
- "icon": "%tr%TR_Icon_Station4_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Station4_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Station4_pressed%/tr%"},
+ "id": "Labeling",
+ "name": "%l%L_Page_Labeling%/l%",
+ "content": "Pages/Machine/Labeling.content",
+ "icon": "%tr%TR_Icon_Labeling_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Labeling_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Labeling_pressed%/tr%"},
 {
- "id": "Station5",
- "name": "%l%L_Station5%/l%",
- "content": "Pages/Machine/Station5.content",
- "icon": "%tr%TR_Icon_Station5_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Station5_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Station5_pressed%/tr%"},
+ "id": "Sealing",
+ "name": "%l%L_Page_Sealing%/l%",
+ "content": "Pages/Machine/Sealing.content",
+ "icon": "%tr%TR_Icon_Sealing_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Sealing_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Sealing_pressed%/tr%"},
 {
- "id": "Station6",
- "name": "%l%L_Station6%/l%",
- "content": "Pages/Machine/Station6.content",
- "icon": "%tr%TR_Icon_Station6_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Station6_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Station6_pressed%/tr%"}
+ "id": "Outfeed",
+ "name": "%l%L_Page_Outfeed%/l%",
+ "content": "Pages/Machine/Outfeed.content",
+ "icon": "%tr%TR_Icon_Outfeed_normal%/tr%",
+ "iconActive": "%tr%TR_Icon_Outfeed_active%/tr%",
+ "iconPressed": "%tr%TR_Icon_Outfeed_pressed%/tr%"}
 ]
 },
 {
@@ -244,7 +244,9 @@
  "icon": "%tr%TR_Icon_Settings_normal%/tr%",
  "iconActive": "%tr%TR_Icon_Settings_active%/tr%",
  "iconPressed": "%tr%TR_Icon_Settings_pressed%/tr%"}
-]</script></div><div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="0" data-tchmi-right="%ctrl%Accordion_Navigation_Right::Width%/ctrl%">
+]</script>
+    </div>
+    <div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="0" data-tchmi-right="%ctrl%Accordion_Navigation_Right::Width%/ctrl%">
 
 <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json"></script></div><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[ 
                 {   

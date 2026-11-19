@@ -1,0 +1,27 @@
+{
+  "$schema": "../../.hmiframework/Schema/LocalizationDescription.Schema.json",
+  "locale": "de",
+  "localizedText": {
+    "Cylinder": "Zylinder",
+    "ConnectFunctionData": "FunctionData verbinden",
+    "ManualReleaseRequired": "Handfreigabe an der Maschine erforderlich",
+    "NoCommandSymbols": "Keine Befehlssymbole hinterlegt",
+    "MissingDirectionCommand": "{0}: Kein Befehlssymbol hinterlegt",
+    "CombinedStatus": "{0} - {1}",
+    "HoldToMove": "Taste halten zum Verfahren",
+    "PositionUnknown": "Positionsstatus unbekannt",
+    "BothEndPositionsActive": "Beide Endlagen aktiv",
+    "LeftEndPositionActive": "Endlage links aktiv",
+    "RightEndPositionActive": "Endlage rechts aktiv",
+    "NoEndPositionActive": "Keine Endlage aktiv",
+    "Left": "Links",
+    "Right": "Rechts",
+    "NoCommandSymbol": "Kein Befehlssymbol hinterlegt",
+    "ManualReleaseMissing": "Handfreigabe fehlt",
+    "CommandHint": "{0} - Taste halten zum Verfahren",
+    "NoFeedback": "Kein Status",
+    "EndPositionActive": "Endlage aktiv",
+    "EndPositionInactive": "Endlage inaktiv",
+    "PositionFeedback": "{0}: {1}"
+  }
+}

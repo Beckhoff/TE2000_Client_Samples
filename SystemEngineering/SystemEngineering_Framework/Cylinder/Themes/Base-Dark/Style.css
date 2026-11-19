@@ -1,0 +1,6 @@
+/** Styles for theme: Base-Dark */
+.TcHmi_Controls_SystemEngineering_Framework_Cylinder {
+  --cylinder-muted: var(--tchmi-foreground-color-4);
+  --cylinder-action: var(--tchmi-highlight-button-background, var(--tchmi-highlight-color-1));
+  --cylinder-action-text: var(--tchmi-foreground-color-1);
+}

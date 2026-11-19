@@ -11,7 +11,7 @@ END_VAR
 VAR
 	{attribute 'TcHmiSystemEng.Parameter.Name' := 'Station Image'}
 	{attribute 'TcHmiSystemEng.Parameter.Info' := 'Image of the station'}
-	_sImage					: STRING := 'Vision/normal.svg';
+	_sImage					: STRING := 'Icons/inspection/normal.svg';
 	{attribute 'TcHmiSystemEng.Parameter.Name' := 'Resolution'}
 	{attribute 'TcHmiSystemEng.Parameter.Info' := 'Resolution of the image'}
     {attribute 'TcHmiSystemEng.Parameter.Unit' := 'TcHmiSystemEng.Preset.Unit'}

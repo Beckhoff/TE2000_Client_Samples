@@ -1,0 +1,12 @@
+div[data-tchmi-partial-url="UserControls/UcCylinder.usercontrol"] .TcHmi_Controls_Beckhoff_TcHmiNumericInput-template{
+    border: none;
+}
+
+div[data-tchmi-partial-url="UserControls/UcCylinder.usercontrol"] .TcHmi_Controls_Beckhoff_TcHmiButton {
+    background: none;
+}
+
+div[data-tchmi-partial-url="UserControls/UcCylinder.usercontrol"] .TcHmi_Controls_Beckhoff_TcHmiButton.down {
+    background: var(--tchmi-highlight-button-background);
+    color: var(--tchmi-highlight-button-text-color);
+}

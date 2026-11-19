@@ -1,8 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="FB_MachineUnit" Id="{71aa57a0-97e1-4ce9-9cca-14210aa3658c}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FB_MachineUnit
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_MachineUnit IMPLEMENTS I_Mode
 VAR	
+	{attribute 'TcHmiSystemEng.Parameter.Name' := 'Operating mode'}
+	{attribute 'TcHmiSystemEng.Parameter.Info' := 'Select the machine mode. Only MANUAL enables HMI manual commands. The selected mode is restored when the HMI server starts.'}
+	_newMode					: E_Mode := E_Mode.IDLE;
+	{attribute 'TcHmiSymbol.AddSymbol'}
+	_mode						: E_Mode := E_Mode.IDLE;
+
 	{attribute 'TcHmiSystemEng.Parameter.Name' := 'Machine name'}
 	{attribute 'TcHmiSystemEng.Parameter.Info' := 'Enter the name from the machine'}
 	_sMachineName				: STRING;
@@ -11,41 +17,89 @@ VAR
 	_sMachineVersion			: STRING := '1.0.0.0';
 		
 	// stations
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= 'Infeed Container'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= 'Conveyor/normal.svg'}	
+	{attribute 'TcHmiSystemEng.Name' 						:= 'L_Page_InfeedContainer'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 				:= '/Icons/infeed container/normal.svg' }
 	_fbInfeedContainer			: FB_InfeedContainerUnit;
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= 'Infeed Food'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= 'TrayFeeder/normal.svg'}	
+	{attribute 'TcHmiSystemEng.Name' 						:= 'L_Page_InfeedFood'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 				:= '/Icons/infeed food/normal.svg' }
 	_fbInfeedFood				: FB_InfeedFoodUnit;
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= '@this._sStationName'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= '@this._sImage'}	
+	{attribute 'TcHmiSystemEng.Name' 						:= 'L_Page_Inspection'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 				:= '/Icons/inspection/normal.svg' }
+	{attribute 'TcHmiSystemEng.Preset.Unit' 				:= 'px'}
 	_fbInspection				: FB_InspectionUnit;
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= 'Labeling'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= 'Packaging/normal.svg'}	
-	_fbLabeling					: FB_LabelingUnit;
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= 'Sealing'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= 'Temperature/normal.svg'}
+	{attribute 'TcHmiSystemEng.Name' 						:= 'L_Page_Sealing'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 				:= '/Icons/sealing/normal.svg' }
 	_fbSealing					: FB_SealingUnit;
-	{attribute 'TcHmiSystemEng.Parameter.Name' 				:= 'Outfeed'}
-	{attribute 'TcHmiSystemEng.Parameter.TreeViewImage'	 	:= 'Handling/normal.svg'}	
+	{attribute 'TcHmiSystemEng.Name' 						:= 'L_Page_Labeling'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 				:= '/Icons/labeling/normal.svg' }
+	_fbLabeling					: FB_LabelingUnit;
+	{attribute 'TcHmiSystemEng.Name' 						:= 'L_Page_Outfeed'}
+	{ attribute 'TcHmiSystemEng.TreeViewImage' 				:= '/Icons/outfeed/normal.svg' }
 	_fbOutfeed					: FB_OutfeedUnit;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[
+Ac_Mode();
+
 // cycle
 Ac_Cycle();]]></ST>
     </Implementation>
     <Action Name="Ac_Cycle" Id="{4c20dad1-4808-4a36-b593-940b318ac63d}">
       <Implementation>
         <ST><![CDATA[
-_fbInfeedContainer();
-_fbInfeedFood();
-_fbInspection();
-_fbLabeling();
-_fbSealing();
-_fbOutfeed();]]></ST>
+_fbInfeedContainer(I_modeCtrl := THIS^);
+_fbInfeedFood(I_modeCtrl := THIS^);
+_fbInspection(I_modeCtrl := THIS^);
+_fbLabeling(I_modeCtrl := THIS^);
+_fbSealing(I_modeCtrl := THIS^);
+_fbOutfeed(I_modeCtrl := THIS^);]]></ST>
       </Implementation>
     </Action>
+    <Action Name="Ac_Mode" Id="{7b454a92-c766-40c5-b643-8e06f43f0422}">
+      <Implementation>
+        <ST><![CDATA[// This sample applies the requested mode without a station transition sequence.
+_mode := _newMode;]]></ST>
+      </Implementation>
+    </Action>
+    <Method Name="ChangeMode" Id="{e7e26970-913e-4642-83ad-2036914d8241}">
+      <Declaration><![CDATA[METHOD ChangeMode : BOOL
+VAR_INPUT
+	mode						: E_Mode;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_newMode := mode;
+_mode := mode;
+ChangeMode := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Mode" Id="{8533f773-72cb-46ab-b147-bd7cc1ee720c}">
+      <Declaration><![CDATA[PROPERTY Mode : E_Mode]]></Declaration>
+      <Get Name="Get" Id="{71509ad0-4155-4ffc-a021-7baf494228c3}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Mode := _mode;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ModeChangeActive" Id="{d8105229-39d9-4eba-a0c4-e55464ef394f}">
+      <Declaration><![CDATA[PROPERTY ModeChangeActive : BOOL]]></Declaration>
+      <Get Name="Get" Id="{fe3459e3-a0b1-42b0-988e-daa211b0691c}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ModeChangeActive := _mode <> _newMode;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="NewMode" Id="{7606cc99-1032-4507-8996-5a31429ce59d}">
+      <Declaration><![CDATA[PROPERTY NewMode : E_Mode]]></Declaration>
+      <Set Name="Set" Id="{d3f0ef0c-e5a5-43ac-b578-80cf88262ecf}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_newMode := NewMode;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
   </POU>
 </TcPlcObject>

@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema",
+  "definitions": {
+    "TcHmi.Controls.SystemEngineering_Framework.Cylinder": {
+      "type": "object",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkControlType": "Cylinder",
+      "frameworkControlNamespace": "TcHmi.Controls.SystemEngineering_Framework"
+    },
+	"TcHmi.Controls.SystemEngineering_Framework.CylinderStruct": {
+      "properties": {
+        "Name": {
+          "$ref": "tchmi:general#/definitions/String"
+        },
+        "Custom": {
+          "properties": {
+            "ManualMode": {
+              "$ref": "tchmi:general#/definitions/BOOL"
+            },
+            "Text1": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Text2": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Text3": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Text4": {
+              "$ref": "tchmi:general#/definitions/String"
+            },
+            "Image": {
+              "$ref": "tchmi:general#/definitions/String"
+            }
+          },
+          "type": "object"
+        },
+        "Symbols": {
+          "properties": {
+            "ButtonLeft": {
+              "properties": {
+                "Custom": {
+                  "properties": {
+                    "Image": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "State": {
+                      "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    "StateColor": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "Text": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    }
+                  },
+                  "type": "object"
+                },
+                "Symbol": {
+                  "$ref": "tchmi:framework#/definitions/Symbol"
+                }
+              },
+              "type": "object"
+            },
+            "ButtonRight": {
+              "properties": {
+                "Custom": {
+                  "properties": {
+                    "Image": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "State": {
+                      "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    "StateColor": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    },
+                    "Text": {
+                      "$ref": "tchmi:general#/definitions/String"
+                    }
+                  },
+                  "type": "object"
+                },
+                "Symbol": {
+                  "$ref": "tchmi:framework#/definitions/Symbol"
+                }
+              },
+              "type": "object"
+            },
+            "EventLogger": {
+              "properties": {
+                "Symbol": {
+                  "$ref": "tchmi:framework#/definitions/Symbol"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

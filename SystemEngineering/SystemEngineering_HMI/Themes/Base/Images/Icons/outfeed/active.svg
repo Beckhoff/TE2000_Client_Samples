@@ -1,0 +1,24 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+	<g fill="none" stroke="var(--tchmi-active-color, #ffffff)" stroke-linecap="round" stroke-linejoin="round">
+		<g stroke-width="2px">
+			<rect x="8" y="16" width="64" height="4" rx="2" />
+			<line x1="10" y1="20" x2="10" y2="62" />
+			<line x1="70" y1="20" x2="70" y2="62" />
+			<rect x="49" y="20" width="14" height="4" rx="1.5" />
+			<rect x="54.5" y="24" width="3" height="8" />
+			<rect x="49" y="32" width="14" height="3" rx="1" />
+			<rect x="14" y="45" width="24" height="3.5" rx="1.75" />
+			<path d="M16 48.5 L19.5 53.5 Q20 55 21.5 55 H30.5 Q32 55 32.5 53.5 L36 48.5" />
+			<rect x="14" y="55" width="26" height="3" rx="0.5" />
+			<rect x="44" y="45" width="24" height="3.5" rx="1.75" />
+			<path d="M46 48.5 L49.5 53.5 Q50 55 51.5 55 H60.5 Q62 55 62.5 53.5 L66 48.5" />
+			<rect x="44" y="56" width="24" height="5" rx="2.5" />
+		</g>
+		<path d="M50.5 35 H53.5 L53 38 H51 Z" />
+		<path d="M58.5 35 H61.5 L61 38 H59 Z" />
+		<rect x="15" y="58" width="5" height="3" />
+		<rect x="24.5" y="58" width="5" height="3" />
+		<rect x="34" y="58" width="5" height="3" />
+		<path d="M48 58.5 H64" stroke-dasharray="4 3" />
+	</g>
+</svg>
